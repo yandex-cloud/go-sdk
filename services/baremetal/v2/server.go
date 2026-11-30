@@ -4,6 +4,7 @@ package baremetalsdk
 import (
 	"context"
 
+	access "github.com/yandex-cloud/go-genproto/yandex/cloud/access"
 	baremetal "github.com/yandex-cloud/go-genproto/yandex/cloud/baremetal/v2"
 	operation "github.com/yandex-cloud/go-genproto/yandex/cloud/operation"
 	sdkop "github.com/yandex-cloud/go-sdk/v2/pkg/operation"
@@ -30,6 +31,9 @@ type ServerClient interface {
 	ReinstallServer(context.Context, *baremetal.ReinstallServerRequest, ...grpc.CallOption) (*ServerReinstallServerOperation, error)
 	RenewServerRental(context.Context, *baremetal.RenewServerRentalRequest, ...grpc.CallOption) (*ServerRenewServerRentalOperation, error)
 	ListServerOperations(context.Context, *baremetal.ListServerOperationsRequest, ...grpc.CallOption) (*baremetal.ListServerOperationsResponse, error)
+	ListAccessBindings(context.Context, *access.ListAccessBindingsRequest, ...grpc.CallOption) (*access.ListAccessBindingsResponse, error)
+	SetAccessBindings(context.Context, *access.SetAccessBindingsRequest, ...grpc.CallOption) (*ServerSetAccessBindingsOperation, error)
+	UpdateAccessBindings(context.Context, *access.UpdateAccessBindingsRequest, ...grpc.CallOption) (*ServerUpdateAccessBindingsOperation, error)
 }
 
 var _ ServerClient = serverClient{}
@@ -607,6 +611,117 @@ func (c serverClient) ListServerOperations(ctx context.Context, in *baremetal.Li
 	return baremetal.NewServerServiceClient(connection).ListServerOperations(ctx, in, opts...)
 }
 
+// ListAccessBindings is an operation of Yandex.Cloud Baremetal Server service.
+func (c serverClient) ListAccessBindings(ctx context.Context, in *access.ListAccessBindingsRequest, opts ...grpc.CallOption) (*access.ListAccessBindingsResponse, error) {
+	connection, err := c.connector.GetConnection(ctx, ServerListAccessBindings, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return baremetal.NewServerServiceClient(connection).ListAccessBindings(ctx, in, opts...)
+}
+
+// ServerSetAccessBindingsOperation is used to monitor the state of SetAccessBindings operations.
+type ServerSetAccessBindingsOperation struct {
+	sdkop.Operation
+}
+
+// Metadata retrieves the operation metadata.
+func (o *ServerSetAccessBindingsOperation) Metadata() *access.SetAccessBindingsMetadata {
+	return o.Operation.Metadata().(*access.SetAccessBindingsMetadata)
+}
+
+// Response retrieves the operation response.
+func (o *ServerSetAccessBindingsOperation) Response() *access.AccessBindingsOperationResult {
+	return o.Operation.Response().(*access.AccessBindingsOperationResult)
+}
+
+// Wait polls the operation until it's done.
+func (o *ServerSetAccessBindingsOperation) Wait(ctx context.Context, opts ...grpc.CallOption) (*access.AccessBindingsOperationResult, error) {
+	abstract, err := o.Operation.Wait(ctx, opts...)
+	response, _ := abstract.(*access.AccessBindingsOperationResult)
+	return response, err
+}
+
+// WaitInterval polls the operation until it's done with custom interval.
+func (o *ServerSetAccessBindingsOperation) WaitInterval(ctx context.Context, pollInterval sdkop.PollIntervalFunc, opts ...grpc.CallOption) (*access.AccessBindingsOperationResult, error) {
+	abstract, err := o.Operation.WaitInterval(ctx, pollInterval, opts...)
+	response, _ := abstract.(*access.AccessBindingsOperationResult)
+	return response, err
+}
+
+// SetAccessBindings is an operation of Yandex.Cloud Baremetal Server service.
+// It returns an object which should be used to monitor the operation state.
+func (c serverClient) SetAccessBindings(ctx context.Context, in *access.SetAccessBindingsRequest, opts ...grpc.CallOption) (*ServerSetAccessBindingsOperation, error) {
+	connection, err := c.connector.GetConnection(ctx, ServerSetAccessBindings, opts...)
+	if err != nil {
+		return nil, err
+	}
+	pb, err := baremetal.NewServerServiceClient(connection).SetAccessBindings(ctx, in, opts...)
+	if err != nil {
+		return nil, err
+	}
+	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
+		Poll:         c.pollOperation,
+		MetadataType: (*access.SetAccessBindingsMetadata)(nil),
+		ResponseType: (*access.AccessBindingsOperationResult)(nil),
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &ServerSetAccessBindingsOperation{*op}, nil
+}
+
+// ServerUpdateAccessBindingsOperation is used to monitor the state of UpdateAccessBindings operations.
+type ServerUpdateAccessBindingsOperation struct {
+	sdkop.Operation
+}
+
+// Metadata retrieves the operation metadata.
+func (o *ServerUpdateAccessBindingsOperation) Metadata() *access.UpdateAccessBindingsMetadata {
+	return o.Operation.Metadata().(*access.UpdateAccessBindingsMetadata)
+}
+
+// Response retrieves the operation response.
+func (o *ServerUpdateAccessBindingsOperation) Response() *access.AccessBindingsOperationResult {
+	return o.Operation.Response().(*access.AccessBindingsOperationResult)
+}
+
+// Wait polls the operation until it's done.
+func (o *ServerUpdateAccessBindingsOperation) Wait(ctx context.Context, opts ...grpc.CallOption) (*access.AccessBindingsOperationResult, error) {
+	abstract, err := o.Operation.Wait(ctx, opts...)
+	response, _ := abstract.(*access.AccessBindingsOperationResult)
+	return response, err
+}
+
+// WaitInterval polls the operation until it's done with custom interval.
+func (o *ServerUpdateAccessBindingsOperation) WaitInterval(ctx context.Context, pollInterval sdkop.PollIntervalFunc, opts ...grpc.CallOption) (*access.AccessBindingsOperationResult, error) {
+	abstract, err := o.Operation.WaitInterval(ctx, pollInterval, opts...)
+	response, _ := abstract.(*access.AccessBindingsOperationResult)
+	return response, err
+}
+
+// UpdateAccessBindings is an operation of Yandex.Cloud Baremetal Server service.
+// It returns an object which should be used to monitor the operation state.
+func (c serverClient) UpdateAccessBindings(ctx context.Context, in *access.UpdateAccessBindingsRequest, opts ...grpc.CallOption) (*ServerUpdateAccessBindingsOperation, error) {
+	connection, err := c.connector.GetConnection(ctx, ServerUpdateAccessBindings, opts...)
+	if err != nil {
+		return nil, err
+	}
+	pb, err := baremetal.NewServerServiceClient(connection).UpdateAccessBindings(ctx, in, opts...)
+	if err != nil {
+		return nil, err
+	}
+	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
+		Poll:         c.pollOperation,
+		MetadataType: (*access.UpdateAccessBindingsMetadata)(nil),
+		ResponseType: (*access.AccessBindingsOperationResult)(nil),
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &ServerUpdateAccessBindingsOperation{*op}, nil
+}
+
 // pollOperation returns the current state of the polled operation.
 func (c serverClient) pollOperation(ctx context.Context, operationId string, opts ...grpc.CallOption) (sdkop.YCOperation, error) {
 	connection, err := c.connector.GetConnection(ctx, ServerOperationPoller, opts...)
@@ -630,5 +745,8 @@ var (
 	ServerReinstallServer      = protoreflect.FullName("yandex.cloud.baremetal.v2.ServerService.ReinstallServer")
 	ServerRenewServerRental    = protoreflect.FullName("yandex.cloud.baremetal.v2.ServerService.RenewServerRental")
 	ServerListServerOperations = protoreflect.FullName("yandex.cloud.baremetal.v2.ServerService.ListServerOperations")
+	ServerListAccessBindings   = protoreflect.FullName("yandex.cloud.baremetal.v2.ServerService.ListAccessBindings")
+	ServerSetAccessBindings    = protoreflect.FullName("yandex.cloud.baremetal.v2.ServerService.SetAccessBindings")
+	ServerUpdateAccessBindings = protoreflect.FullName("yandex.cloud.baremetal.v2.ServerService.UpdateAccessBindings")
 	ServerOperationPoller      = protoreflect.FullName("yandex.cloud.operation.OperationService.Get")
 )

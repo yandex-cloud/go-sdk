@@ -4,6 +4,7 @@ package baremetalsdk
 import (
 	"context"
 
+	access "github.com/yandex-cloud/go-genproto/yandex/cloud/access"
 	baremetal "github.com/yandex-cloud/go-genproto/yandex/cloud/baremetal/v2"
 	operation "github.com/yandex-cloud/go-genproto/yandex/cloud/operation"
 	"github.com/yandex-cloud/go-sdk/v2/pkg/iterator"
@@ -13,6 +14,7 @@ import (
 type ServerClientIterator interface {
 	ServersIterator(context.Context, *baremetal.ListServersRequest, ...grpc.CallOption) *iterator.Iterator[*baremetal.ListServersRequest, *baremetal.Server]
 	ServerOperationsIterator(context.Context, *baremetal.ListServerOperationsRequest, ...grpc.CallOption) *iterator.Iterator[*baremetal.ListServerOperationsRequest, *operation.Operation]
+	AccessBindingsIterator(context.Context, *access.ListAccessBindingsRequest, ...grpc.CallOption) *iterator.Iterator[*access.ListAccessBindingsRequest, *access.AccessBinding]
 }
 
 type serverServiceListServersInternal struct {
@@ -50,5 +52,24 @@ func (c serverClient) ServerOperationsIterator(ctx context.Context, req *baremet
 				return nil, err
 			}
 			return serverServiceListServerOperationsInternal{resp}, nil
+		})
+}
+
+type serverServiceListAccessBindingsInternal struct {
+	*access.ListAccessBindingsResponse
+}
+
+func (r serverServiceListAccessBindingsInternal) Items() []*access.AccessBinding {
+	return r.ListAccessBindingsResponse.AccessBindings
+}
+
+func (c serverClient) AccessBindingsIterator(ctx context.Context, req *access.ListAccessBindingsRequest, opts ...grpc.CallOption) *iterator.Iterator[*access.ListAccessBindingsRequest, *access.AccessBinding] {
+	return iterator.NewIterator[*access.ListAccessBindingsRequest, *access.AccessBinding](ctx, req,
+		func(ctx context.Context, req *access.ListAccessBindingsRequest, opts ...grpc.CallOption) (iterator.PageResponse[*access.AccessBinding], error) {
+			resp, err := c.ListAccessBindings(ctx, req, opts...)
+			if err != nil {
+				return nil, err
+			}
+			return serverServiceListAccessBindingsInternal{resp}, nil
 		})
 }

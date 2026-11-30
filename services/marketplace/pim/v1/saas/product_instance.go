@@ -15,6 +15,7 @@ import (
 
 // ProductInstanceClient provides methods for managing ProductInstance resources of Yandex.Cloud Saas.
 type ProductInstanceClient interface {
+	ProductInstanceClientIterator
 	Get(context.Context, *saas.GetProductInstanceRequest, ...grpc.CallOption) (*saas.ProductInstance, error)
 	Claim(context.Context, *saas.ClaimProductInstanceRequest, ...grpc.CallOption) (*ProductInstanceClaimOperation, error)
 }
