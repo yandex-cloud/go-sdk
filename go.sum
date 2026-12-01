@@ -194,8 +194,8 @@ github.com/yandex-cloud/go-genproto v0.138.0 h1:qakM2tOV5BQSbDlQDXSjmjIhqvPO508r
 github.com/yandex-cloud/go-genproto v0.138.0/go.mod h1:0LDD/IZLIUIV4iPH+YcF+jysO3jkSvADFGm4dCAuwQo=
 github.com/yandex-cloud/go-genproto v0.139.0 h1:iX8zDdEPNnpWPGVU3laKhDS+0J6JHppIpycgh5Z+0rM=
 github.com/yandex-cloud/go-genproto v0.139.0/go.mod h1:0LDD/IZLIUIV4iPH+YcF+jysO3jkSvADFGm4dCAuwQo=
-github.com/yandex-cloud/go-genproto v0.145.0 h1:fpqBXZRGA8kEuqNEgwbT7nmZCw4iqT5OfLRzJ6T5mD4=
-github.com/yandex-cloud/go-genproto v0.145.0/go.mod h1:0LDD/IZLIUIV4iPH+YcF+jysO3jkSvADFGm4dCAuwQo=
+github.com/yandex-cloud/go-genproto v0.146.0 h1:hU4dLjjqgN5U9lKKtfP4jUR/15BWqe9dQd0snAOfIZM=
+github.com/yandex-cloud/go-genproto v0.146.0/go.mod h1:0LDD/IZLIUIV4iPH+YcF+jysO3jkSvADFGm4dCAuwQo=
 golang.org/x/net v0.28.0 h1:a9JDOJc5GMUJ0+UDqmLT86WiEy7iWyIhz8gz8E4e5hE=
 golang.org/x/net v0.28.0/go.mod h1:yqtgsTWOOnlGLG9GFRrK3++bGOUEkNBoHZc8MEDWPNg=
 golang.org/x/sys v0.24.0 h1:Twjiwq9dn6R1fQcyiK+wQyHWfaz/BJB+YIpzU/Cv3Xg=

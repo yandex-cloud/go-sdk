@@ -163,6 +163,15 @@ func (it *CatalogIterator) Error() error {
 	return it.err
 }
 
+// Set implements trino.CatalogServiceClient
+func (c *CatalogServiceClient) Set(ctx context.Context, in *trino.SetCatalogsRequest, opts ...grpc.CallOption) (*operation.Operation, error) {
+	conn, err := c.getConn(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return trino.NewCatalogServiceClient(conn).Set(ctx, in, opts...)
+}
+
 // Update implements trino.CatalogServiceClient
 func (c *CatalogServiceClient) Update(ctx context.Context, in *trino.UpdateCatalogRequest, opts ...grpc.CallOption) (*operation.Operation, error) {
 	conn, err := c.getConn(ctx)
