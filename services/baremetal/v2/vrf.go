@@ -4,6 +4,7 @@ package baremetalsdk
 import (
 	"context"
 
+	access "github.com/yandex-cloud/go-genproto/yandex/cloud/access"
 	baremetal "github.com/yandex-cloud/go-genproto/yandex/cloud/baremetal/v2"
 	operation "github.com/yandex-cloud/go-genproto/yandex/cloud/operation"
 	sdkop "github.com/yandex-cloud/go-sdk/v2/pkg/operation"
@@ -23,6 +24,9 @@ type VrfClient interface {
 	UpdateVrf(context.Context, *baremetal.UpdateVrfRequest, ...grpc.CallOption) (*VrfUpdateVrfOperation, error)
 	DeleteVrf(context.Context, *baremetal.DeleteVrfRequest, ...grpc.CallOption) (*VrfDeleteVrfOperation, error)
 	ListVrfOperations(context.Context, *baremetal.ListVrfOperationsRequest, ...grpc.CallOption) (*baremetal.ListVrfOperationsResponse, error)
+	ListAccessBindings(context.Context, *access.ListAccessBindingsRequest, ...grpc.CallOption) (*access.ListAccessBindingsResponse, error)
+	SetAccessBindings(context.Context, *access.SetAccessBindingsRequest, ...grpc.CallOption) (*VrfSetAccessBindingsOperation, error)
+	UpdateAccessBindings(context.Context, *access.UpdateAccessBindingsRequest, ...grpc.CallOption) (*VrfUpdateAccessBindingsOperation, error)
 }
 
 var _ VrfClient = vrfClient{}
@@ -225,6 +229,117 @@ func (c vrfClient) ListVrfOperations(ctx context.Context, in *baremetal.ListVrfO
 	return baremetal.NewVrfServiceClient(connection).ListVrfOperations(ctx, in, opts...)
 }
 
+// ListAccessBindings is an operation of Yandex.Cloud Baremetal Vrf service.
+func (c vrfClient) ListAccessBindings(ctx context.Context, in *access.ListAccessBindingsRequest, opts ...grpc.CallOption) (*access.ListAccessBindingsResponse, error) {
+	connection, err := c.connector.GetConnection(ctx, VrfListAccessBindings, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return baremetal.NewVrfServiceClient(connection).ListAccessBindings(ctx, in, opts...)
+}
+
+// VrfSetAccessBindingsOperation is used to monitor the state of SetAccessBindings operations.
+type VrfSetAccessBindingsOperation struct {
+	sdkop.Operation
+}
+
+// Metadata retrieves the operation metadata.
+func (o *VrfSetAccessBindingsOperation) Metadata() *access.SetAccessBindingsMetadata {
+	return o.Operation.Metadata().(*access.SetAccessBindingsMetadata)
+}
+
+// Response retrieves the operation response.
+func (o *VrfSetAccessBindingsOperation) Response() *access.AccessBindingsOperationResult {
+	return o.Operation.Response().(*access.AccessBindingsOperationResult)
+}
+
+// Wait polls the operation until it's done.
+func (o *VrfSetAccessBindingsOperation) Wait(ctx context.Context, opts ...grpc.CallOption) (*access.AccessBindingsOperationResult, error) {
+	abstract, err := o.Operation.Wait(ctx, opts...)
+	response, _ := abstract.(*access.AccessBindingsOperationResult)
+	return response, err
+}
+
+// WaitInterval polls the operation until it's done with custom interval.
+func (o *VrfSetAccessBindingsOperation) WaitInterval(ctx context.Context, pollInterval sdkop.PollIntervalFunc, opts ...grpc.CallOption) (*access.AccessBindingsOperationResult, error) {
+	abstract, err := o.Operation.WaitInterval(ctx, pollInterval, opts...)
+	response, _ := abstract.(*access.AccessBindingsOperationResult)
+	return response, err
+}
+
+// SetAccessBindings is an operation of Yandex.Cloud Baremetal Vrf service.
+// It returns an object which should be used to monitor the operation state.
+func (c vrfClient) SetAccessBindings(ctx context.Context, in *access.SetAccessBindingsRequest, opts ...grpc.CallOption) (*VrfSetAccessBindingsOperation, error) {
+	connection, err := c.connector.GetConnection(ctx, VrfSetAccessBindings, opts...)
+	if err != nil {
+		return nil, err
+	}
+	pb, err := baremetal.NewVrfServiceClient(connection).SetAccessBindings(ctx, in, opts...)
+	if err != nil {
+		return nil, err
+	}
+	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
+		Poll:         c.pollOperation,
+		MetadataType: (*access.SetAccessBindingsMetadata)(nil),
+		ResponseType: (*access.AccessBindingsOperationResult)(nil),
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &VrfSetAccessBindingsOperation{*op}, nil
+}
+
+// VrfUpdateAccessBindingsOperation is used to monitor the state of UpdateAccessBindings operations.
+type VrfUpdateAccessBindingsOperation struct {
+	sdkop.Operation
+}
+
+// Metadata retrieves the operation metadata.
+func (o *VrfUpdateAccessBindingsOperation) Metadata() *access.UpdateAccessBindingsMetadata {
+	return o.Operation.Metadata().(*access.UpdateAccessBindingsMetadata)
+}
+
+// Response retrieves the operation response.
+func (o *VrfUpdateAccessBindingsOperation) Response() *access.AccessBindingsOperationResult {
+	return o.Operation.Response().(*access.AccessBindingsOperationResult)
+}
+
+// Wait polls the operation until it's done.
+func (o *VrfUpdateAccessBindingsOperation) Wait(ctx context.Context, opts ...grpc.CallOption) (*access.AccessBindingsOperationResult, error) {
+	abstract, err := o.Operation.Wait(ctx, opts...)
+	response, _ := abstract.(*access.AccessBindingsOperationResult)
+	return response, err
+}
+
+// WaitInterval polls the operation until it's done with custom interval.
+func (o *VrfUpdateAccessBindingsOperation) WaitInterval(ctx context.Context, pollInterval sdkop.PollIntervalFunc, opts ...grpc.CallOption) (*access.AccessBindingsOperationResult, error) {
+	abstract, err := o.Operation.WaitInterval(ctx, pollInterval, opts...)
+	response, _ := abstract.(*access.AccessBindingsOperationResult)
+	return response, err
+}
+
+// UpdateAccessBindings is an operation of Yandex.Cloud Baremetal Vrf service.
+// It returns an object which should be used to monitor the operation state.
+func (c vrfClient) UpdateAccessBindings(ctx context.Context, in *access.UpdateAccessBindingsRequest, opts ...grpc.CallOption) (*VrfUpdateAccessBindingsOperation, error) {
+	connection, err := c.connector.GetConnection(ctx, VrfUpdateAccessBindings, opts...)
+	if err != nil {
+		return nil, err
+	}
+	pb, err := baremetal.NewVrfServiceClient(connection).UpdateAccessBindings(ctx, in, opts...)
+	if err != nil {
+		return nil, err
+	}
+	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
+		Poll:         c.pollOperation,
+		MetadataType: (*access.UpdateAccessBindingsMetadata)(nil),
+		ResponseType: (*access.AccessBindingsOperationResult)(nil),
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &VrfUpdateAccessBindingsOperation{*op}, nil
+}
+
 // pollOperation returns the current state of the polled operation.
 func (c vrfClient) pollOperation(ctx context.Context, operationId string, opts ...grpc.CallOption) (sdkop.YCOperation, error) {
 	connection, err := c.connector.GetConnection(ctx, VrfOperationPoller, opts...)
@@ -235,11 +350,14 @@ func (c vrfClient) pollOperation(ctx context.Context, operationId string, opts .
 }
 
 var (
-	VrfGetVrf            = protoreflect.FullName("yandex.cloud.baremetal.v2.VrfService.GetVrf")
-	VrfListVrfs          = protoreflect.FullName("yandex.cloud.baremetal.v2.VrfService.ListVrfs")
-	VrfCreateVrf         = protoreflect.FullName("yandex.cloud.baremetal.v2.VrfService.CreateVrf")
-	VrfUpdateVrf         = protoreflect.FullName("yandex.cloud.baremetal.v2.VrfService.UpdateVrf")
-	VrfDeleteVrf         = protoreflect.FullName("yandex.cloud.baremetal.v2.VrfService.DeleteVrf")
-	VrfListVrfOperations = protoreflect.FullName("yandex.cloud.baremetal.v2.VrfService.ListVrfOperations")
-	VrfOperationPoller   = protoreflect.FullName("yandex.cloud.operation.OperationService.Get")
+	VrfGetVrf               = protoreflect.FullName("yandex.cloud.baremetal.v2.VrfService.GetVrf")
+	VrfListVrfs             = protoreflect.FullName("yandex.cloud.baremetal.v2.VrfService.ListVrfs")
+	VrfCreateVrf            = protoreflect.FullName("yandex.cloud.baremetal.v2.VrfService.CreateVrf")
+	VrfUpdateVrf            = protoreflect.FullName("yandex.cloud.baremetal.v2.VrfService.UpdateVrf")
+	VrfDeleteVrf            = protoreflect.FullName("yandex.cloud.baremetal.v2.VrfService.DeleteVrf")
+	VrfListVrfOperations    = protoreflect.FullName("yandex.cloud.baremetal.v2.VrfService.ListVrfOperations")
+	VrfListAccessBindings   = protoreflect.FullName("yandex.cloud.baremetal.v2.VrfService.ListAccessBindings")
+	VrfSetAccessBindings    = protoreflect.FullName("yandex.cloud.baremetal.v2.VrfService.SetAccessBindings")
+	VrfUpdateAccessBindings = protoreflect.FullName("yandex.cloud.baremetal.v2.VrfService.UpdateAccessBindings")
+	VrfOperationPoller      = protoreflect.FullName("yandex.cloud.operation.OperationService.Get")
 )

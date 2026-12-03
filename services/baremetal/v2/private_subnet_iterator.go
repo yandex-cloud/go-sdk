@@ -4,6 +4,7 @@ package baremetalsdk
 import (
 	"context"
 
+	access "github.com/yandex-cloud/go-genproto/yandex/cloud/access"
 	baremetal "github.com/yandex-cloud/go-genproto/yandex/cloud/baremetal/v2"
 	operation "github.com/yandex-cloud/go-genproto/yandex/cloud/operation"
 	"github.com/yandex-cloud/go-sdk/v2/pkg/iterator"
@@ -13,6 +14,7 @@ import (
 type PrivateSubnetClientIterator interface {
 	PrivateSubnetsIterator(context.Context, *baremetal.ListPrivateSubnetsRequest, ...grpc.CallOption) *iterator.Iterator[*baremetal.ListPrivateSubnetsRequest, *baremetal.PrivateSubnet]
 	PrivateSubnetOperationsIterator(context.Context, *baremetal.ListPrivateSubnetOperationsRequest, ...grpc.CallOption) *iterator.Iterator[*baremetal.ListPrivateSubnetOperationsRequest, *operation.Operation]
+	AccessBindingsIterator(context.Context, *access.ListAccessBindingsRequest, ...grpc.CallOption) *iterator.Iterator[*access.ListAccessBindingsRequest, *access.AccessBinding]
 }
 
 type privateSubnetServiceListPrivateSubnetsInternal struct {
@@ -50,5 +52,24 @@ func (c privateSubnetClient) PrivateSubnetOperationsIterator(ctx context.Context
 				return nil, err
 			}
 			return privateSubnetServiceListPrivateSubnetOperationsInternal{resp}, nil
+		})
+}
+
+type privateSubnetServiceListAccessBindingsInternal struct {
+	*access.ListAccessBindingsResponse
+}
+
+func (r privateSubnetServiceListAccessBindingsInternal) Items() []*access.AccessBinding {
+	return r.ListAccessBindingsResponse.AccessBindings
+}
+
+func (c privateSubnetClient) AccessBindingsIterator(ctx context.Context, req *access.ListAccessBindingsRequest, opts ...grpc.CallOption) *iterator.Iterator[*access.ListAccessBindingsRequest, *access.AccessBinding] {
+	return iterator.NewIterator[*access.ListAccessBindingsRequest, *access.AccessBinding](ctx, req,
+		func(ctx context.Context, req *access.ListAccessBindingsRequest, opts ...grpc.CallOption) (iterator.PageResponse[*access.AccessBinding], error) {
+			resp, err := c.ListAccessBindings(ctx, req, opts...)
+			if err != nil {
+				return nil, err
+			}
+			return privateSubnetServiceListAccessBindingsInternal{resp}, nil
 		})
 }

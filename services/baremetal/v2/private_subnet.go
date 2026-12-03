@@ -4,6 +4,7 @@ package baremetalsdk
 import (
 	"context"
 
+	access "github.com/yandex-cloud/go-genproto/yandex/cloud/access"
 	baremetal "github.com/yandex-cloud/go-genproto/yandex/cloud/baremetal/v2"
 	operation "github.com/yandex-cloud/go-genproto/yandex/cloud/operation"
 	sdkop "github.com/yandex-cloud/go-sdk/v2/pkg/operation"
@@ -23,6 +24,9 @@ type PrivateSubnetClient interface {
 	UpdatePrivateSubnet(context.Context, *baremetal.UpdatePrivateSubnetRequest, ...grpc.CallOption) (*PrivateSubnetUpdatePrivateSubnetOperation, error)
 	DeletePrivateSubnet(context.Context, *baremetal.DeletePrivateSubnetRequest, ...grpc.CallOption) (*PrivateSubnetDeletePrivateSubnetOperation, error)
 	ListPrivateSubnetOperations(context.Context, *baremetal.ListPrivateSubnetOperationsRequest, ...grpc.CallOption) (*baremetal.ListPrivateSubnetOperationsResponse, error)
+	ListAccessBindings(context.Context, *access.ListAccessBindingsRequest, ...grpc.CallOption) (*access.ListAccessBindingsResponse, error)
+	SetAccessBindings(context.Context, *access.SetAccessBindingsRequest, ...grpc.CallOption) (*PrivateSubnetSetAccessBindingsOperation, error)
+	UpdateAccessBindings(context.Context, *access.UpdateAccessBindingsRequest, ...grpc.CallOption) (*PrivateSubnetUpdateAccessBindingsOperation, error)
 }
 
 var _ PrivateSubnetClient = privateSubnetClient{}
@@ -225,6 +229,117 @@ func (c privateSubnetClient) ListPrivateSubnetOperations(ctx context.Context, in
 	return baremetal.NewPrivateSubnetServiceClient(connection).ListPrivateSubnetOperations(ctx, in, opts...)
 }
 
+// ListAccessBindings is an operation of Yandex.Cloud Baremetal PrivateSubnet service.
+func (c privateSubnetClient) ListAccessBindings(ctx context.Context, in *access.ListAccessBindingsRequest, opts ...grpc.CallOption) (*access.ListAccessBindingsResponse, error) {
+	connection, err := c.connector.GetConnection(ctx, PrivateSubnetListAccessBindings, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return baremetal.NewPrivateSubnetServiceClient(connection).ListAccessBindings(ctx, in, opts...)
+}
+
+// PrivateSubnetSetAccessBindingsOperation is used to monitor the state of SetAccessBindings operations.
+type PrivateSubnetSetAccessBindingsOperation struct {
+	sdkop.Operation
+}
+
+// Metadata retrieves the operation metadata.
+func (o *PrivateSubnetSetAccessBindingsOperation) Metadata() *access.SetAccessBindingsMetadata {
+	return o.Operation.Metadata().(*access.SetAccessBindingsMetadata)
+}
+
+// Response retrieves the operation response.
+func (o *PrivateSubnetSetAccessBindingsOperation) Response() *access.AccessBindingsOperationResult {
+	return o.Operation.Response().(*access.AccessBindingsOperationResult)
+}
+
+// Wait polls the operation until it's done.
+func (o *PrivateSubnetSetAccessBindingsOperation) Wait(ctx context.Context, opts ...grpc.CallOption) (*access.AccessBindingsOperationResult, error) {
+	abstract, err := o.Operation.Wait(ctx, opts...)
+	response, _ := abstract.(*access.AccessBindingsOperationResult)
+	return response, err
+}
+
+// WaitInterval polls the operation until it's done with custom interval.
+func (o *PrivateSubnetSetAccessBindingsOperation) WaitInterval(ctx context.Context, pollInterval sdkop.PollIntervalFunc, opts ...grpc.CallOption) (*access.AccessBindingsOperationResult, error) {
+	abstract, err := o.Operation.WaitInterval(ctx, pollInterval, opts...)
+	response, _ := abstract.(*access.AccessBindingsOperationResult)
+	return response, err
+}
+
+// SetAccessBindings is an operation of Yandex.Cloud Baremetal PrivateSubnet service.
+// It returns an object which should be used to monitor the operation state.
+func (c privateSubnetClient) SetAccessBindings(ctx context.Context, in *access.SetAccessBindingsRequest, opts ...grpc.CallOption) (*PrivateSubnetSetAccessBindingsOperation, error) {
+	connection, err := c.connector.GetConnection(ctx, PrivateSubnetSetAccessBindings, opts...)
+	if err != nil {
+		return nil, err
+	}
+	pb, err := baremetal.NewPrivateSubnetServiceClient(connection).SetAccessBindings(ctx, in, opts...)
+	if err != nil {
+		return nil, err
+	}
+	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
+		Poll:         c.pollOperation,
+		MetadataType: (*access.SetAccessBindingsMetadata)(nil),
+		ResponseType: (*access.AccessBindingsOperationResult)(nil),
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &PrivateSubnetSetAccessBindingsOperation{*op}, nil
+}
+
+// PrivateSubnetUpdateAccessBindingsOperation is used to monitor the state of UpdateAccessBindings operations.
+type PrivateSubnetUpdateAccessBindingsOperation struct {
+	sdkop.Operation
+}
+
+// Metadata retrieves the operation metadata.
+func (o *PrivateSubnetUpdateAccessBindingsOperation) Metadata() *access.UpdateAccessBindingsMetadata {
+	return o.Operation.Metadata().(*access.UpdateAccessBindingsMetadata)
+}
+
+// Response retrieves the operation response.
+func (o *PrivateSubnetUpdateAccessBindingsOperation) Response() *access.AccessBindingsOperationResult {
+	return o.Operation.Response().(*access.AccessBindingsOperationResult)
+}
+
+// Wait polls the operation until it's done.
+func (o *PrivateSubnetUpdateAccessBindingsOperation) Wait(ctx context.Context, opts ...grpc.CallOption) (*access.AccessBindingsOperationResult, error) {
+	abstract, err := o.Operation.Wait(ctx, opts...)
+	response, _ := abstract.(*access.AccessBindingsOperationResult)
+	return response, err
+}
+
+// WaitInterval polls the operation until it's done with custom interval.
+func (o *PrivateSubnetUpdateAccessBindingsOperation) WaitInterval(ctx context.Context, pollInterval sdkop.PollIntervalFunc, opts ...grpc.CallOption) (*access.AccessBindingsOperationResult, error) {
+	abstract, err := o.Operation.WaitInterval(ctx, pollInterval, opts...)
+	response, _ := abstract.(*access.AccessBindingsOperationResult)
+	return response, err
+}
+
+// UpdateAccessBindings is an operation of Yandex.Cloud Baremetal PrivateSubnet service.
+// It returns an object which should be used to monitor the operation state.
+func (c privateSubnetClient) UpdateAccessBindings(ctx context.Context, in *access.UpdateAccessBindingsRequest, opts ...grpc.CallOption) (*PrivateSubnetUpdateAccessBindingsOperation, error) {
+	connection, err := c.connector.GetConnection(ctx, PrivateSubnetUpdateAccessBindings, opts...)
+	if err != nil {
+		return nil, err
+	}
+	pb, err := baremetal.NewPrivateSubnetServiceClient(connection).UpdateAccessBindings(ctx, in, opts...)
+	if err != nil {
+		return nil, err
+	}
+	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
+		Poll:         c.pollOperation,
+		MetadataType: (*access.UpdateAccessBindingsMetadata)(nil),
+		ResponseType: (*access.AccessBindingsOperationResult)(nil),
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &PrivateSubnetUpdateAccessBindingsOperation{*op}, nil
+}
+
 // pollOperation returns the current state of the polled operation.
 func (c privateSubnetClient) pollOperation(ctx context.Context, operationId string, opts ...grpc.CallOption) (sdkop.YCOperation, error) {
 	connection, err := c.connector.GetConnection(ctx, PrivateSubnetOperationPoller, opts...)
@@ -241,5 +356,8 @@ var (
 	PrivateSubnetUpdatePrivateSubnet         = protoreflect.FullName("yandex.cloud.baremetal.v2.PrivateSubnetService.UpdatePrivateSubnet")
 	PrivateSubnetDeletePrivateSubnet         = protoreflect.FullName("yandex.cloud.baremetal.v2.PrivateSubnetService.DeletePrivateSubnet")
 	PrivateSubnetListPrivateSubnetOperations = protoreflect.FullName("yandex.cloud.baremetal.v2.PrivateSubnetService.ListPrivateSubnetOperations")
+	PrivateSubnetListAccessBindings          = protoreflect.FullName("yandex.cloud.baremetal.v2.PrivateSubnetService.ListAccessBindings")
+	PrivateSubnetSetAccessBindings           = protoreflect.FullName("yandex.cloud.baremetal.v2.PrivateSubnetService.SetAccessBindings")
+	PrivateSubnetUpdateAccessBindings        = protoreflect.FullName("yandex.cloud.baremetal.v2.PrivateSubnetService.UpdateAccessBindings")
 	PrivateSubnetOperationPoller             = protoreflect.FullName("yandex.cloud.operation.OperationService.Get")
 )
