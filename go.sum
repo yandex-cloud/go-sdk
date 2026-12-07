@@ -68,6 +68,8 @@ github.com/yandex-cloud/go-genproto v0.146.0 h1:hU4dLjjqgN5U9lKKtfP4jUR/15BWqe9d
 github.com/yandex-cloud/go-genproto v0.146.0/go.mod h1:0LDD/IZLIUIV4iPH+YcF+jysO3jkSvADFGm4dCAuwQo=
 github.com/yandex-cloud/go-genproto v0.147.0 h1:f2MA5n+P6C/wmDWt0oPArBKdP1CKqpaEFloA6dl3MbQ=
 github.com/yandex-cloud/go-genproto v0.147.0/go.mod h1:0LDD/IZLIUIV4iPH+YcF+jysO3jkSvADFGm4dCAuwQo=
+github.com/yandex-cloud/go-genproto v0.148.0 h1:u+W+Bh3yoaIr2vmaF25ZWODpWZFeLT/1GtzBN3dYR48=
+github.com/yandex-cloud/go-genproto v0.148.0/go.mod h1:0LDD/IZLIUIV4iPH+YcF+jysO3jkSvADFGm4dCAuwQo=
 go.opentelemetry.io/auto/sdk v1.1.0 h1:cH53jehLUN6UFLY71z+NDOiNJqDdPRaXzTel0sJySYA=
 go.opentelemetry.io/auto/sdk v1.1.0/go.mod h1:3wSPjt5PWp2RhlCcmmOial7AvC4DQqZb7a7wCow3W8A=
 go.opentelemetry.io/otel v1.35.0 h1:xKWKPxrxB6OtMCbmMY021CqC45J+3Onta9MqjhnusiQ=
