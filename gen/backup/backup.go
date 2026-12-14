@@ -20,6 +20,15 @@ type BackupServiceClient struct {
 	getConn func(ctx context.Context) (*grpc.ClientConn, error)
 }
 
+// CreateExport implements backup.BackupServiceClient
+func (c *BackupServiceClient) CreateExport(ctx context.Context, in *backup.CreateExportRequest, opts ...grpc.CallOption) (*operation.Operation, error) {
+	conn, err := c.getConn(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return backup.NewBackupServiceClient(conn).CreateExport(ctx, in, opts...)
+}
+
 // Delete implements backup.BackupServiceClient
 func (c *BackupServiceClient) Delete(ctx context.Context, in *backup.DeleteBackupRequest, opts ...grpc.CallOption) (*operation.Operation, error) {
 	conn, err := c.getConn(ctx)

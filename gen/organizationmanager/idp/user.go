@@ -93,6 +93,15 @@ func (c *UserServiceClient) GetSelfPasswordMetadata(ctx context.Context, in *emp
 	return idp.NewUserServiceClient(conn).GetSelfPasswordMetadata(ctx, in, opts...)
 }
 
+// GetUserBlock implements idp.UserServiceClient
+func (c *UserServiceClient) GetUserBlock(ctx context.Context, in *idp.GetUserBlockRequest, opts ...grpc.CallOption) (*idp.GetUserBlockResponse, error) {
+	conn, err := c.getConn(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return idp.NewUserServiceClient(conn).GetUserBlock(ctx, in, opts...)
+}
+
 // List implements idp.UserServiceClient
 func (c *UserServiceClient) List(ctx context.Context, in *idp.ListUsersRequest, opts ...grpc.CallOption) (*idp.ListUsersResponse, error) {
 	conn, err := c.getConn(ctx)
@@ -216,6 +225,15 @@ func (c *UserServiceClient) Reactivate(ctx context.Context, in *idp.ReactivateUs
 		return nil, err
 	}
 	return idp.NewUserServiceClient(conn).Reactivate(ctx, in, opts...)
+}
+
+// RemoveUserBlock implements idp.UserServiceClient
+func (c *UserServiceClient) RemoveUserBlock(ctx context.Context, in *idp.RemoveUserBlockRequest, opts ...grpc.CallOption) (*operation.Operation, error) {
+	conn, err := c.getConn(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return idp.NewUserServiceClient(conn).RemoveUserBlock(ctx, in, opts...)
 }
 
 // ResolveExternalIds implements idp.UserServiceClient

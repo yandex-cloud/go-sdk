@@ -34,7 +34,9 @@ import (
 	gen_operation "github.com/yandex-cloud/go-sdk/gen/operation"
 	"github.com/yandex-cloud/go-sdk/gen/organizationmanager"
 	organizationmanageridp "github.com/yandex-cloud/go-sdk/gen/organizationmanager/idp"
+	linkedapplication "github.com/yandex-cloud/go-sdk/gen/organizationmanager/idp/application/linked"
 	oauthapplication "github.com/yandex-cloud/go-sdk/gen/organizationmanager/idp/application/oauth"
+	radiusapplication "github.com/yandex-cloud/go-sdk/gen/organizationmanager/idp/application/radius"
 	samlapplication "github.com/yandex-cloud/go-sdk/gen/organizationmanager/idp/application/saml"
 	"github.com/yandex-cloud/go-sdk/gen/organizationmanager/policy"
 	organizationmanagersaml "github.com/yandex-cloud/go-sdk/gen/organizationmanager/saml"
@@ -250,8 +252,16 @@ func (sdk *SDK) OrganizationManagerIdp() *organizationmanageridp.OrganizationMan
 	return organizationmanageridp.NewOrganizationManagerIdp(sdk.getConn(OrganizationManagementServiceID))
 }
 
+func (sdk *SDK) OrganizationManagerIdpLinkedApp() *linkedapplication.OrganizationManagerIdpLinkedApp {
+	return linkedapplication.NewOrganizationManagerIdpLinkedApp(sdk.getConn(OrganizationManagementServiceID))
+}
+
 func (sdk *SDK) OrganizationManagerIdpOAuthApp() *oauthapplication.OrganizationManagerIdpOAuthApp {
 	return oauthapplication.NewOrganizationManagerIdpOAuthApp(sdk.getConn(OrganizationManagementServiceID))
+}
+
+func (sdk *SDK) OrganizationManagerIdpRADIUSApp() *radiusapplication.OrganizationManagerIdpRADIUSApp {
+	return radiusapplication.NewOrganizationManagerIdpRADIUSApp(sdk.getConn(OrganizationManagementServiceID))
 }
 
 func (sdk *SDK) OrganizationManagerIdpSAMLApp() *samlapplication.OrganizationManagerIdpSAMLApp {
