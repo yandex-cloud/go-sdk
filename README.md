@@ -10,17 +10,43 @@ Go SDK for Yandex Cloud services.
 ## Table of Contents
 
 - [Installation](#installation)
-- [Example Usage](#example-usage)
+- [Migrating service imports](#migrating-service-imports)
+- [Example usages](#example-usages)
   - [Initializing SDK](#initializing-sdk)
   - [SDK Authorization](#sdk-authorization)
   - [Service Usage](#service-usage)
   - [Retries](#retries)
 - [More Examples](#more-examples)
+
 ## Installation
 
 ```bash
-go get github.com/yandex-cloud/go-sdk/v2
+go get github.com/yandex-cloud/go-sdk/v2@latest
 ```
+
+## Migrating service imports
+
+The SDK, service clients and examples share the `github.com/yandex-cloud/go-sdk/v2`
+module. Updating the root module leaves existing service imports unchanged.
+New releases use only the root SDK tag. Existing service tags remain
+available on GitHub except for IoT.
+
+**IoT users** should check their dependencies before upgrading. The unified
+SDK excludes IoT clients and default IoT endpoint mappings. The service tags
+for `github.com/yandex-cloud/go-sdk/services/iot` have been removed from
+GitHub. If you still need automatic IoT endpoint discovery, keep a local or
+vendored copy of the IoT module and a compatible root SDK version such as
+`github.com/yandex-cloud/go-sdk/v2@v2.196.0`.
+
+1. Update the SDK with the installation command above.
+2. Change service imports one service at a time. For example, replace
+   `github.com/yandex-cloud/go-sdk/services/compute/v1` with
+   `github.com/yandex-cloud/go-sdk/v2/services/compute/v1`. The final `v1`
+   identifies the Compute API version. Keep `go-genproto` imports unchanged.
+3. Run `go mod tidy` to remove unused service modules, then run `go test ./...`.
+
+Old and new import paths can coexist during migration. Go treats them as
+different packages, so update code that shares service-specific types together.
 
 ## Example usages
 
@@ -28,7 +54,7 @@ go get github.com/yandex-cloud/go-sdk/v2
 
 ```go
 sdk, err := ycsdk.Build(ctx,
-    options..WithCredentials(credentials.IAMToken(os.Getenv("YC_IAM_TOKEN"))),
+    options.WithCredentials(credentials.IAMToken(os.Getenv("YC_IAM_TOKEN"))),
 )
 if err != nil {
     log.Fatal(err)
@@ -42,7 +68,7 @@ https://yandex.cloud/ru/docs/iam/concepts/authorization/
 https://yandex.cloud/ru/docs/iam/concepts/authorization/iam-token
 ```go
 sdk, err := ycsdk.Build(ctx,
-    options..WithCredentials(credentials.IAMToken(os.Getenv("YC_IAM_TOKEN"))),
+    options.WithCredentials(credentials.IAMToken(os.Getenv("YC_IAM_TOKEN"))),
 )
 if err != nil {
     log.Fatal(err)
@@ -79,18 +105,20 @@ if err != nil {
 ### Service Usage
 
 ```go
+package main
+
 import (
     "context"
     "fmt"
     "log"
     "os"
     
-    "github.com/yandex-cloud/go-sdk/v2"
+    ycsdk "github.com/yandex-cloud/go-sdk/v2"
     "github.com/yandex-cloud/go-sdk/v2/credentials"
     "github.com/yandex-cloud/go-sdk/v2/pkg/options"
     
     computeapi "github.com/yandex-cloud/go-genproto/yandex/cloud/compute/v1"
-    computesdk "github.com/yandex-cloud/go-sdk/services/compute/v1"
+    computesdk "github.com/yandex-cloud/go-sdk/v2/services/compute/v1"
 )
 
 func main() {
@@ -99,8 +127,8 @@ func main() {
 
     // Initialize SDK with IAM token credentials from environment variable
     sdk, err := ycsdk.Build(ctx,
-        options.WithCredentials(credentials.IAMToken(os.Getenv("YC_IAM_TOKEN")).
-    ))
+        options.WithCredentials(credentials.IAMToken(os.Getenv("YC_IAM_TOKEN"))),
+    )
     
     if err != nil {
         log.Fatalf("failed to build SDK: %v", err)
@@ -169,11 +197,11 @@ import (
 	"log"
 	"os"
 
-	computesdk "github.com/yandex-cloud/go-sdk/services/compute/v1"
 	ycsdk "github.com/yandex-cloud/go-sdk/v2"
 	"github.com/yandex-cloud/go-sdk/v2/credentials"
 	"github.com/yandex-cloud/go-sdk/v2/pkg/options"
 	"github.com/yandex-cloud/go-sdk/v2/pkg/sdkresolvers"
+	computesdk "github.com/yandex-cloud/go-sdk/v2/services/compute/v1"
 )
 
 func main() {

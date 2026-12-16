@@ -28,7 +28,7 @@ func TestUnaryClientInterceptor_MasksTriggerBotTokens(t *testing.T) {
 
 			logger, logs := newObserverLogger(zapcore.DebugLevel)
 			original := proto.Clone(request)
-			err := UnaryClientInterceptor(logger)(t.Context(), "/svc/"+name,
+			err := UnaryClientInterceptor(logger)(context.Background(), "/svc/"+name,
 				request, &triggers.Trigger{}, nil,
 				func(_ context.Context, _ string, req, _ any, _ *grpc.ClientConn, _ ...grpc.CallOption) error {
 					message, ok := req.(proto.Message)
