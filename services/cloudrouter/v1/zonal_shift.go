@@ -39,7 +39,8 @@ type ZonalShiftDisableRoutingInstancesOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ZonalShiftDisableRoutingInstancesOperation) Metadata() *cloudrouter.RoutingInstanceZonalShiftMetadata {
-	return o.Operation.Metadata().(*cloudrouter.RoutingInstanceZonalShiftMetadata)
+	metadata, _ := o.Operation.Metadata().(*cloudrouter.RoutingInstanceZonalShiftMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -90,7 +91,8 @@ type ZonalShiftEnableRoutingInstancesOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ZonalShiftEnableRoutingInstancesOperation) Metadata() *cloudrouter.RoutingInstanceZonalShiftMetadata {
-	return o.Operation.Metadata().(*cloudrouter.RoutingInstanceZonalShiftMetadata)
+	metadata, _ := o.Operation.Metadata().(*cloudrouter.RoutingInstanceZonalShiftMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

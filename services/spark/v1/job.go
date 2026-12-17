@@ -50,7 +50,8 @@ type JobCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *JobCreateOperation) Metadata() *spark.CreateJobMetadata {
-	return o.Operation.Metadata().(*spark.CreateJobMetadata)
+	metadata, _ := o.Operation.Metadata().(*spark.CreateJobMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -86,7 +87,8 @@ func (c jobClient) Create(ctx context.Context, in *spark.CreateJobRequest, opts 
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*spark.CreateJobMetadata).GetJobId()
+			typed, _ := metadata.(*spark.CreateJobMetadata)
+			return typed.GetJobId()
 		},
 		MetadataType: (*spark.CreateJobMetadata)(nil),
 		ResponseType: (*spark.Job)(nil),
@@ -122,7 +124,8 @@ type JobCancelOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *JobCancelOperation) Metadata() *spark.CreateJobMetadata {
-	return o.Operation.Metadata().(*spark.CreateJobMetadata)
+	metadata, _ := o.Operation.Metadata().(*spark.CreateJobMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -158,7 +161,8 @@ func (c jobClient) Cancel(ctx context.Context, in *spark.CancelJobRequest, opts 
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*spark.CreateJobMetadata).GetJobId()
+			typed, _ := metadata.(*spark.CreateJobMetadata)
+			return typed.GetJobId()
 		},
 		MetadataType: (*spark.CreateJobMetadata)(nil),
 		ResponseType: (*spark.Job)(nil),

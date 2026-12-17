@@ -65,7 +65,8 @@ type ProxyCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ProxyCreateOperation) Metadata() *mdbproxy.CreateProxyMetadata {
-	return o.Operation.Metadata().(*mdbproxy.CreateProxyMetadata)
+	metadata, _ := o.Operation.Metadata().(*mdbproxy.CreateProxyMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -101,7 +102,8 @@ func (c proxyClient) Create(ctx context.Context, in *mdbproxy.CreateProxyRequest
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*mdbproxy.CreateProxyMetadata).GetProxyId()
+			typed, _ := metadata.(*mdbproxy.CreateProxyMetadata)
+			return typed.GetProxyId()
 		},
 		MetadataType: (*mdbproxy.CreateProxyMetadata)(nil),
 		ResponseType: (*mdbproxy.Proxy)(nil),
@@ -119,7 +121,8 @@ type ProxyUpdateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ProxyUpdateOperation) Metadata() *mdbproxy.UpdateProxyMetadata {
-	return o.Operation.Metadata().(*mdbproxy.UpdateProxyMetadata)
+	metadata, _ := o.Operation.Metadata().(*mdbproxy.UpdateProxyMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -155,7 +158,8 @@ func (c proxyClient) Update(ctx context.Context, in *mdbproxy.UpdateProxyRequest
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*mdbproxy.UpdateProxyMetadata).GetProxyId()
+			typed, _ := metadata.(*mdbproxy.UpdateProxyMetadata)
+			return typed.GetProxyId()
 		},
 		MetadataType: (*mdbproxy.UpdateProxyMetadata)(nil),
 		ResponseType: (*mdbproxy.Proxy)(nil),
@@ -173,7 +177,8 @@ type ProxyDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ProxyDeleteOperation) Metadata() *mdbproxy.DeleteProxyMetadata {
-	return o.Operation.Metadata().(*mdbproxy.DeleteProxyMetadata)
+	metadata, _ := o.Operation.Metadata().(*mdbproxy.DeleteProxyMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -209,7 +214,8 @@ func (c proxyClient) Delete(ctx context.Context, in *mdbproxy.DeleteProxyRequest
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*mdbproxy.DeleteProxyMetadata).GetProxyId()
+			typed, _ := metadata.(*mdbproxy.DeleteProxyMetadata)
+			return typed.GetProxyId()
 		},
 		MetadataType: (*mdbproxy.DeleteProxyMetadata)(nil),
 		ResponseType: (*emptypb.Empty)(nil),
@@ -245,7 +251,8 @@ type ProxySetAccessBindingsOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ProxySetAccessBindingsOperation) Metadata() *access.SetAccessBindingsMetadata {
-	return o.Operation.Metadata().(*access.SetAccessBindingsMetadata)
+	metadata, _ := o.Operation.Metadata().(*access.SetAccessBindingsMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -279,7 +286,11 @@ func (c proxyClient) SetAccessBindings(ctx context.Context, in *access.SetAccess
 		return nil, err
 	}
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
-		Poll:         c.pollOperation,
+		Poll: c.pollOperation,
+		GetResourceID: func(metadata proto.Message) string {
+			typed, _ := metadata.(*access.SetAccessBindingsMetadata)
+			return typed.GetResourceId()
+		},
 		MetadataType: (*access.SetAccessBindingsMetadata)(nil),
 		ResponseType: (*emptypb.Empty)(nil),
 	})
@@ -296,7 +307,8 @@ type ProxyUpdateAccessBindingsOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ProxyUpdateAccessBindingsOperation) Metadata() *access.UpdateAccessBindingsMetadata {
-	return o.Operation.Metadata().(*access.UpdateAccessBindingsMetadata)
+	metadata, _ := o.Operation.Metadata().(*access.UpdateAccessBindingsMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -330,7 +342,11 @@ func (c proxyClient) UpdateAccessBindings(ctx context.Context, in *access.Update
 		return nil, err
 	}
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
-		Poll:         c.pollOperation,
+		Poll: c.pollOperation,
+		GetResourceID: func(metadata proto.Message) string {
+			typed, _ := metadata.(*access.UpdateAccessBindingsMetadata)
+			return typed.GetResourceId()
+		},
 		MetadataType: (*access.UpdateAccessBindingsMetadata)(nil),
 		ResponseType: (*emptypb.Empty)(nil),
 	})

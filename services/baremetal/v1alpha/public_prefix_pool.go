@@ -58,7 +58,8 @@ type PublicPrefixPoolUpdateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *PublicPrefixPoolUpdateOperation) Metadata() *baremetal.UpdatePublicPrefixPoolMetadata {
-	return o.Operation.Metadata().(*baremetal.UpdatePublicPrefixPoolMetadata)
+	metadata, _ := o.Operation.Metadata().(*baremetal.UpdatePublicPrefixPoolMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -94,7 +95,8 @@ func (c publicPrefixPoolClient) Update(ctx context.Context, in *baremetal.Update
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*baremetal.UpdatePublicPrefixPoolMetadata).GetPublicPrefixPoolId()
+			typed, _ := metadata.(*baremetal.UpdatePublicPrefixPoolMetadata)
+			return typed.GetPublicPrefixPoolId()
 		},
 		MetadataType: (*baremetal.UpdatePublicPrefixPoolMetadata)(nil),
 		ResponseType: (*baremetal.PublicPrefixPool)(nil),

@@ -61,7 +61,8 @@ type PrivateSubnetCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *PrivateSubnetCreateOperation) Metadata() *baremetal.CreatePrivateSubnetMetadata {
-	return o.Operation.Metadata().(*baremetal.CreatePrivateSubnetMetadata)
+	metadata, _ := o.Operation.Metadata().(*baremetal.CreatePrivateSubnetMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -97,7 +98,8 @@ func (c privateSubnetClient) Create(ctx context.Context, in *baremetal.CreatePri
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*baremetal.CreatePrivateSubnetMetadata).GetPrivateSubnetId()
+			typed, _ := metadata.(*baremetal.CreatePrivateSubnetMetadata)
+			return typed.GetPrivateSubnetId()
 		},
 		MetadataType: (*baremetal.CreatePrivateSubnetMetadata)(nil),
 		ResponseType: (*baremetal.PrivateSubnet)(nil),
@@ -115,7 +117,8 @@ type PrivateSubnetUpdateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *PrivateSubnetUpdateOperation) Metadata() *baremetal.UpdatePrivateSubnetMetadata {
-	return o.Operation.Metadata().(*baremetal.UpdatePrivateSubnetMetadata)
+	metadata, _ := o.Operation.Metadata().(*baremetal.UpdatePrivateSubnetMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -151,7 +154,8 @@ func (c privateSubnetClient) Update(ctx context.Context, in *baremetal.UpdatePri
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*baremetal.UpdatePrivateSubnetMetadata).GetPrivateSubnetId()
+			typed, _ := metadata.(*baremetal.UpdatePrivateSubnetMetadata)
+			return typed.GetPrivateSubnetId()
 		},
 		MetadataType: (*baremetal.UpdatePrivateSubnetMetadata)(nil),
 		ResponseType: (*baremetal.PrivateSubnet)(nil),
@@ -169,7 +173,8 @@ type PrivateSubnetDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *PrivateSubnetDeleteOperation) Metadata() *baremetal.DeletePrivateSubnetMetadata {
-	return o.Operation.Metadata().(*baremetal.DeletePrivateSubnetMetadata)
+	metadata, _ := o.Operation.Metadata().(*baremetal.DeletePrivateSubnetMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -205,7 +210,8 @@ func (c privateSubnetClient) Delete(ctx context.Context, in *baremetal.DeletePri
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*baremetal.DeletePrivateSubnetMetadata).GetPrivateSubnetId()
+			typed, _ := metadata.(*baremetal.DeletePrivateSubnetMetadata)
+			return typed.GetPrivateSubnetId()
 		},
 		MetadataType: (*baremetal.DeletePrivateSubnetMetadata)(nil),
 		ResponseType: (*emptypb.Empty)(nil),

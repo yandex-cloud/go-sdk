@@ -49,7 +49,8 @@ type UserCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *UserCreateOperation) Metadata() *greenplum.CreateUserMetadata {
-	return o.Operation.Metadata().(*greenplum.CreateUserMetadata)
+	metadata, _ := o.Operation.Metadata().(*greenplum.CreateUserMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -100,7 +101,8 @@ type UserUpdateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *UserUpdateOperation) Metadata() *greenplum.UpdateUserMetadata {
-	return o.Operation.Metadata().(*greenplum.UpdateUserMetadata)
+	metadata, _ := o.Operation.Metadata().(*greenplum.UpdateUserMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -151,7 +153,8 @@ type UserDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *UserDeleteOperation) Metadata() *greenplum.DeleteUserMetadata {
-	return o.Operation.Metadata().(*greenplum.DeleteUserMetadata)
+	metadata, _ := o.Operation.Metadata().(*greenplum.DeleteUserMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

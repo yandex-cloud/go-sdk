@@ -42,7 +42,8 @@ type SynchronizationSessionOpenSessionOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *SynchronizationSessionOpenSessionOperation) Metadata() *idp.OpenSessionMetadata {
-	return o.Operation.Metadata().(*idp.OpenSessionMetadata)
+	metadata, _ := o.Operation.Metadata().(*idp.OpenSessionMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -93,7 +94,8 @@ type SynchronizationSessionCloseSessionOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *SynchronizationSessionCloseSessionOperation) Metadata() *idp.CloseSessionMetadata {
-	return o.Operation.Metadata().(*idp.CloseSessionMetadata)
+	metadata, _ := o.Operation.Metadata().(*idp.CloseSessionMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -144,7 +146,8 @@ type SynchronizationSessionReportSessionProgressOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *SynchronizationSessionReportSessionProgressOperation) Metadata() *idp.ReportSessionProgressMetadata {
-	return o.Operation.Metadata().(*idp.ReportSessionProgressMetadata)
+	metadata, _ := o.Operation.Metadata().(*idp.ReportSessionProgressMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -195,7 +198,8 @@ type SynchronizationSessionHeartbeatOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *SynchronizationSessionHeartbeatOperation) Metadata() *idp.HeartbeatMetadata {
-	return o.Operation.Metadata().(*idp.HeartbeatMetadata)
+	metadata, _ := o.Operation.Metadata().(*idp.HeartbeatMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

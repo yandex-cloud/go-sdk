@@ -43,7 +43,8 @@ type TestCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *TestCreateOperation) Metadata() *api.CreateTestMetadata {
-	return o.Operation.Metadata().(*api.CreateTestMetadata)
+	metadata, _ := o.Operation.Metadata().(*api.CreateTestMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -79,7 +80,8 @@ func (c testClient) Create(ctx context.Context, in *api.CreateTestRequest, opts 
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*api.CreateTestMetadata).GetTestId()
+			typed, _ := metadata.(*api.CreateTestMetadata)
+			return typed.GetTestId()
 		},
 		MetadataType: (*api.CreateTestMetadata)(nil),
 		ResponseType: (*test.Test)(nil),
@@ -106,7 +108,8 @@ type TestStopOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *TestStopOperation) Metadata() *api.StopTestMetadata {
-	return o.Operation.Metadata().(*api.StopTestMetadata)
+	metadata, _ := o.Operation.Metadata().(*api.StopTestMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -142,7 +145,8 @@ func (c testClient) Stop(ctx context.Context, in *api.StopTestRequest, opts ...g
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*api.StopTestMetadata).GetTestId()
+			typed, _ := metadata.(*api.StopTestMetadata)
+			return typed.GetTestId()
 		},
 		MetadataType: (*api.StopTestMetadata)(nil),
 		ResponseType: (*test.Test)(nil),
@@ -160,7 +164,8 @@ type TestDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *TestDeleteOperation) Metadata() *api.DeleteTestMetadata {
-	return o.Operation.Metadata().(*api.DeleteTestMetadata)
+	metadata, _ := o.Operation.Metadata().(*api.DeleteTestMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -196,7 +201,8 @@ func (c testClient) Delete(ctx context.Context, in *api.DeleteTestRequest, opts 
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*api.DeleteTestMetadata).GetTestId()
+			typed, _ := metadata.(*api.DeleteTestMetadata)
+			return typed.GetTestId()
 		},
 		MetadataType: (*api.DeleteTestMetadata)(nil),
 		ResponseType: (*emptypb.Empty)(nil),

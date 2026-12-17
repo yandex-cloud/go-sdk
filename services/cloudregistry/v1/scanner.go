@@ -40,7 +40,8 @@ type ScannerScanOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ScannerScanOperation) Metadata() *cloudregistry.ScanMetadata {
-	return o.Operation.Metadata().(*cloudregistry.ScanMetadata)
+	metadata, _ := o.Operation.Metadata().(*cloudregistry.ScanMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

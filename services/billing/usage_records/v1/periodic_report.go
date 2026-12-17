@@ -41,7 +41,8 @@ type PeriodicReportCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *PeriodicReportCreateOperation) Metadata() *usage_records.CreatePeriodicReportMetadata {
-	return o.Operation.Metadata().(*usage_records.CreatePeriodicReportMetadata)
+	metadata, _ := o.Operation.Metadata().(*usage_records.CreatePeriodicReportMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -101,7 +102,8 @@ type PeriodicReportDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *PeriodicReportDeleteOperation) Metadata() *usage_records.DeletePeriodicReportMetadata {
-	return o.Operation.Metadata().(*usage_records.DeletePeriodicReportMetadata)
+	metadata, _ := o.Operation.Metadata().(*usage_records.DeletePeriodicReportMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -152,7 +154,8 @@ type PeriodicReportResumeOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *PeriodicReportResumeOperation) Metadata() *usage_records.ResumePeriodicReportMetadata {
-	return o.Operation.Metadata().(*usage_records.ResumePeriodicReportMetadata)
+	metadata, _ := o.Operation.Metadata().(*usage_records.ResumePeriodicReportMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -203,7 +206,8 @@ type PeriodicReportForceReexportOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *PeriodicReportForceReexportOperation) Metadata() *usage_records.ForceReexportMetadata {
-	return o.Operation.Metadata().(*usage_records.ForceReexportMetadata)
+	metadata, _ := o.Operation.Metadata().(*usage_records.ForceReexportMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

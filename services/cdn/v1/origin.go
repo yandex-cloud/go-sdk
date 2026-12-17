@@ -59,7 +59,8 @@ type OriginCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *OriginCreateOperation) Metadata() *cdn.CreateOriginMetadata {
-	return o.Operation.Metadata().(*cdn.CreateOriginMetadata)
+	metadata, _ := o.Operation.Metadata().(*cdn.CreateOriginMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -110,7 +111,8 @@ type OriginUpdateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *OriginUpdateOperation) Metadata() *cdn.UpdateOriginMetadata {
-	return o.Operation.Metadata().(*cdn.UpdateOriginMetadata)
+	metadata, _ := o.Operation.Metadata().(*cdn.UpdateOriginMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -161,7 +163,8 @@ type OriginDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *OriginDeleteOperation) Metadata() *cdn.DeleteOriginMetadata {
-	return o.Operation.Metadata().(*cdn.DeleteOriginMetadata)
+	metadata, _ := o.Operation.Metadata().(*cdn.DeleteOriginMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

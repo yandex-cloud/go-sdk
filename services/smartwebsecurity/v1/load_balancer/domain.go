@@ -59,7 +59,8 @@ type DomainCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *DomainCreateOperation) Metadata() *load_balancer.CreateDomainMetadata {
-	return o.Operation.Metadata().(*load_balancer.CreateDomainMetadata)
+	metadata, _ := o.Operation.Metadata().(*load_balancer.CreateDomainMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -110,7 +111,8 @@ type DomainUpdateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *DomainUpdateOperation) Metadata() *load_balancer.UpdateDomainMetadata {
-	return o.Operation.Metadata().(*load_balancer.UpdateDomainMetadata)
+	metadata, _ := o.Operation.Metadata().(*load_balancer.UpdateDomainMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -161,7 +163,8 @@ type DomainDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *DomainDeleteOperation) Metadata() *load_balancer.DeleteDomainMetadata {
-	return o.Operation.Metadata().(*load_balancer.DeleteDomainMetadata)
+	metadata, _ := o.Operation.Metadata().(*load_balancer.DeleteDomainMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

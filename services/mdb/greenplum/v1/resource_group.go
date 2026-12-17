@@ -59,7 +59,8 @@ type ResourceGroupCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ResourceGroupCreateOperation) Metadata() *greenplum.CreateResourceGroupMetadata {
-	return o.Operation.Metadata().(*greenplum.CreateResourceGroupMetadata)
+	metadata, _ := o.Operation.Metadata().(*greenplum.CreateResourceGroupMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -110,7 +111,8 @@ type ResourceGroupUpdateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ResourceGroupUpdateOperation) Metadata() *greenplum.UpdateResourceGroupMetadata {
-	return o.Operation.Metadata().(*greenplum.UpdateResourceGroupMetadata)
+	metadata, _ := o.Operation.Metadata().(*greenplum.UpdateResourceGroupMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -161,7 +163,8 @@ type ResourceGroupDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ResourceGroupDeleteOperation) Metadata() *greenplum.DeleteResourceGroupMetadata {
-	return o.Operation.Metadata().(*greenplum.DeleteResourceGroupMetadata)
+	metadata, _ := o.Operation.Metadata().(*greenplum.DeleteResourceGroupMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

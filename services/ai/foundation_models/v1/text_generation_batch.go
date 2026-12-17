@@ -36,7 +36,8 @@ type TextGenerationBatchCompletionOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *TextGenerationBatchCompletionOperation) Metadata() *text_generation.BatchCompletionMetadata {
-	return o.Operation.Metadata().(*text_generation.BatchCompletionMetadata)
+	metadata, _ := o.Operation.Metadata().(*text_generation.BatchCompletionMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

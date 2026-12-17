@@ -58,7 +58,8 @@ type OAuthClientSecretCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *OAuthClientSecretCreateOperation) Metadata() *iam.CreateOAuthClientSecretMetadata {
-	return o.Operation.Metadata().(*iam.CreateOAuthClientSecretMetadata)
+	metadata, _ := o.Operation.Metadata().(*iam.CreateOAuthClientSecretMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -109,7 +110,8 @@ type OAuthClientSecretDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *OAuthClientSecretDeleteOperation) Metadata() *iam.DeleteOAuthClientSecretMetadata {
-	return o.Operation.Metadata().(*iam.DeleteOAuthClientSecretMetadata)
+	metadata, _ := o.Operation.Metadata().(*iam.DeleteOAuthClientSecretMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

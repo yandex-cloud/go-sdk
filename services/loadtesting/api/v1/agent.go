@@ -43,7 +43,8 @@ type AgentCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *AgentCreateOperation) Metadata() *api.CreateAgentMetadata {
-	return o.Operation.Metadata().(*api.CreateAgentMetadata)
+	metadata, _ := o.Operation.Metadata().(*api.CreateAgentMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -79,7 +80,8 @@ func (c agentClient) Create(ctx context.Context, in *api.CreateAgentRequest, opt
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*api.CreateAgentMetadata).GetAgentId()
+			typed, _ := metadata.(*api.CreateAgentMetadata)
+			return typed.GetAgentId()
 		},
 		MetadataType: (*api.CreateAgentMetadata)(nil),
 		ResponseType: (*agent.Agent)(nil),
@@ -115,7 +117,8 @@ type AgentDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *AgentDeleteOperation) Metadata() *api.DeleteAgentMetadata {
-	return o.Operation.Metadata().(*api.DeleteAgentMetadata)
+	metadata, _ := o.Operation.Metadata().(*api.DeleteAgentMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -151,7 +154,8 @@ func (c agentClient) Delete(ctx context.Context, in *api.DeleteAgentRequest, opt
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*api.DeleteAgentMetadata).GetAgentId()
+			typed, _ := metadata.(*api.DeleteAgentMetadata)
+			return typed.GetAgentId()
 		},
 		MetadataType: (*api.DeleteAgentMetadata)(nil),
 		ResponseType: (*emptypb.Empty)(nil),
@@ -169,7 +173,8 @@ type AgentUpdateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *AgentUpdateOperation) Metadata() *api.UpdateAgentMetadata {
-	return o.Operation.Metadata().(*api.UpdateAgentMetadata)
+	metadata, _ := o.Operation.Metadata().(*api.UpdateAgentMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -205,7 +210,8 @@ func (c agentClient) Update(ctx context.Context, in *api.UpdateAgentRequest, opt
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*api.UpdateAgentMetadata).GetAgentId()
+			typed, _ := metadata.(*api.UpdateAgentMetadata)
+			return typed.GetAgentId()
 		},
 		MetadataType: (*api.UpdateAgentMetadata)(nil),
 		ResponseType: (*agent.Agent)(nil),

@@ -42,7 +42,8 @@ type RegressionDashboardCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *RegressionDashboardCreateOperation) Metadata() *api.CreateRegressionDashboardMetadata {
-	return o.Operation.Metadata().(*api.CreateRegressionDashboardMetadata)
+	metadata, _ := o.Operation.Metadata().(*api.CreateRegressionDashboardMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -111,7 +112,8 @@ type RegressionDashboardDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *RegressionDashboardDeleteOperation) Metadata() *api.DeleteRegressionDashboardMetadata {
-	return o.Operation.Metadata().(*api.DeleteRegressionDashboardMetadata)
+	metadata, _ := o.Operation.Metadata().(*api.DeleteRegressionDashboardMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -162,7 +164,8 @@ type RegressionDashboardUpdateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *RegressionDashboardUpdateOperation) Metadata() *api.UpdateRegressionDashboardMetadata {
-	return o.Operation.Metadata().(*api.UpdateRegressionDashboardMetadata)
+	metadata, _ := o.Operation.Metadata().(*api.UpdateRegressionDashboardMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

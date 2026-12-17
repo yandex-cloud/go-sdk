@@ -60,7 +60,8 @@ type HBARuleCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *HBARuleCreateOperation) Metadata() *greenplum.HBARulesMetadata {
-	return o.Operation.Metadata().(*greenplum.HBARulesMetadata)
+	metadata, _ := o.Operation.Metadata().(*greenplum.HBARulesMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -111,7 +112,8 @@ type HBARuleUpdateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *HBARuleUpdateOperation) Metadata() *greenplum.HBARulesMetadata {
-	return o.Operation.Metadata().(*greenplum.HBARulesMetadata)
+	metadata, _ := o.Operation.Metadata().(*greenplum.HBARulesMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -162,7 +164,8 @@ type HBARuleDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *HBARuleDeleteOperation) Metadata() *greenplum.HBARulesMetadata {
-	return o.Operation.Metadata().(*greenplum.HBARulesMetadata)
+	metadata, _ := o.Operation.Metadata().(*greenplum.HBARulesMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -213,7 +216,8 @@ type HBARuleBatchUpdateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *HBARuleBatchUpdateOperation) Metadata() *greenplum.HBARulesMetadata {
-	return o.Operation.Metadata().(*greenplum.HBARulesMetadata)
+	metadata, _ := o.Operation.Metadata().(*greenplum.HBARulesMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

@@ -58,7 +58,8 @@ type ServiceControlEnableOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ServiceControlEnableOperation) Metadata() *iam.EnableServiceMetadata {
-	return o.Operation.Metadata().(*iam.EnableServiceMetadata)
+	metadata, _ := o.Operation.Metadata().(*iam.EnableServiceMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -109,7 +110,8 @@ type ServiceControlDisableOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ServiceControlDisableOperation) Metadata() *iam.DisableServiceMetadata {
-	return o.Operation.Metadata().(*iam.DisableServiceMetadata)
+	metadata, _ := o.Operation.Metadata().(*iam.DisableServiceMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

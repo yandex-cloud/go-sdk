@@ -46,7 +46,8 @@ type RefreshTokenRevokeOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *RefreshTokenRevokeOperation) Metadata() *iam.RevokeRefreshTokenMetadata {
-	return o.Operation.Metadata().(*iam.RevokeRefreshTokenMetadata)
+	metadata, _ := o.Operation.Metadata().(*iam.RevokeRefreshTokenMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

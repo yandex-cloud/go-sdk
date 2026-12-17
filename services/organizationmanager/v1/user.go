@@ -46,7 +46,8 @@ type UserDeleteMembershipOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *UserDeleteMembershipOperation) Metadata() *organizationmanager.DeleteMembershipMetadata {
-	return o.Operation.Metadata().(*organizationmanager.DeleteMembershipMetadata)
+	metadata, _ := o.Operation.Metadata().(*organizationmanager.DeleteMembershipMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

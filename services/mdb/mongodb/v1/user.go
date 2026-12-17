@@ -61,7 +61,8 @@ type UserCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *UserCreateOperation) Metadata() *mongodb.CreateUserMetadata {
-	return o.Operation.Metadata().(*mongodb.CreateUserMetadata)
+	metadata, _ := o.Operation.Metadata().(*mongodb.CreateUserMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -112,7 +113,8 @@ type UserUpdateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *UserUpdateOperation) Metadata() *mongodb.UpdateUserMetadata {
-	return o.Operation.Metadata().(*mongodb.UpdateUserMetadata)
+	metadata, _ := o.Operation.Metadata().(*mongodb.UpdateUserMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -163,7 +165,8 @@ type UserDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *UserDeleteOperation) Metadata() *mongodb.DeleteUserMetadata {
-	return o.Operation.Metadata().(*mongodb.DeleteUserMetadata)
+	metadata, _ := o.Operation.Metadata().(*mongodb.DeleteUserMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -214,7 +217,8 @@ type UserGrantPermissionOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *UserGrantPermissionOperation) Metadata() *mongodb.GrantUserPermissionMetadata {
-	return o.Operation.Metadata().(*mongodb.GrantUserPermissionMetadata)
+	metadata, _ := o.Operation.Metadata().(*mongodb.GrantUserPermissionMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -265,7 +269,8 @@ type UserRevokePermissionOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *UserRevokePermissionOperation) Metadata() *mongodb.RevokeUserPermissionMetadata {
-	return o.Operation.Metadata().(*mongodb.RevokeUserPermissionMetadata)
+	metadata, _ := o.Operation.Metadata().(*mongodb.RevokeUserPermissionMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

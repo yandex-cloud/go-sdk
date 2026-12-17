@@ -63,7 +63,8 @@ type StacklandClusterCreateStacklandClusterOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *StacklandClusterCreateStacklandClusterOperation) Metadata() *extend.CreateStacklandClusterMetadata {
-	return o.Operation.Metadata().(*extend.CreateStacklandClusterMetadata)
+	metadata, _ := o.Operation.Metadata().(*extend.CreateStacklandClusterMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -99,7 +100,8 @@ func (c stacklandClusterClient) CreateStacklandCluster(ctx context.Context, in *
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*extend.CreateStacklandClusterMetadata).GetStacklandClusterId()
+			typed, _ := metadata.(*extend.CreateStacklandClusterMetadata)
+			return typed.GetStacklandClusterId()
 		},
 		MetadataType: (*extend.CreateStacklandClusterMetadata)(nil),
 		ResponseType: (*extend.StacklandCluster)(nil),
@@ -117,7 +119,8 @@ type StacklandClusterUpdateStacklandClusterOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *StacklandClusterUpdateStacklandClusterOperation) Metadata() *extend.UpdateStacklandClusterMetadata {
-	return o.Operation.Metadata().(*extend.UpdateStacklandClusterMetadata)
+	metadata, _ := o.Operation.Metadata().(*extend.UpdateStacklandClusterMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -153,7 +156,8 @@ func (c stacklandClusterClient) UpdateStacklandCluster(ctx context.Context, in *
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*extend.UpdateStacklandClusterMetadata).GetStacklandClusterId()
+			typed, _ := metadata.(*extend.UpdateStacklandClusterMetadata)
+			return typed.GetStacklandClusterId()
 		},
 		MetadataType: (*extend.UpdateStacklandClusterMetadata)(nil),
 		ResponseType: (*extend.StacklandCluster)(nil),
@@ -171,7 +175,8 @@ type StacklandClusterDeleteStacklandClusterOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *StacklandClusterDeleteStacklandClusterOperation) Metadata() *extend.DeleteStacklandClusterMetadata {
-	return o.Operation.Metadata().(*extend.DeleteStacklandClusterMetadata)
+	metadata, _ := o.Operation.Metadata().(*extend.DeleteStacklandClusterMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -207,7 +212,8 @@ func (c stacklandClusterClient) DeleteStacklandCluster(ctx context.Context, in *
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*extend.DeleteStacklandClusterMetadata).GetStacklandClusterId()
+			typed, _ := metadata.(*extend.DeleteStacklandClusterMetadata)
+			return typed.GetStacklandClusterId()
 		},
 		MetadataType: (*extend.DeleteStacklandClusterMetadata)(nil),
 		ResponseType: (*emptypb.Empty)(nil),

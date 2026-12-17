@@ -61,7 +61,8 @@ type VrfCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *VrfCreateOperation) Metadata() *baremetal.CreateVrfMetadata {
-	return o.Operation.Metadata().(*baremetal.CreateVrfMetadata)
+	metadata, _ := o.Operation.Metadata().(*baremetal.CreateVrfMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -97,7 +98,8 @@ func (c vrfClient) Create(ctx context.Context, in *baremetal.CreateVrfRequest, o
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*baremetal.CreateVrfMetadata).GetVrfId()
+			typed, _ := metadata.(*baremetal.CreateVrfMetadata)
+			return typed.GetVrfId()
 		},
 		MetadataType: (*baremetal.CreateVrfMetadata)(nil),
 		ResponseType: (*baremetal.Vrf)(nil),
@@ -115,7 +117,8 @@ type VrfUpdateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *VrfUpdateOperation) Metadata() *baremetal.UpdateVrfMetadata {
-	return o.Operation.Metadata().(*baremetal.UpdateVrfMetadata)
+	metadata, _ := o.Operation.Metadata().(*baremetal.UpdateVrfMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -151,7 +154,8 @@ func (c vrfClient) Update(ctx context.Context, in *baremetal.UpdateVrfRequest, o
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*baremetal.UpdateVrfMetadata).GetVrfId()
+			typed, _ := metadata.(*baremetal.UpdateVrfMetadata)
+			return typed.GetVrfId()
 		},
 		MetadataType: (*baremetal.UpdateVrfMetadata)(nil),
 		ResponseType: (*baremetal.Vrf)(nil),
@@ -169,7 +173,8 @@ type VrfDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *VrfDeleteOperation) Metadata() *baremetal.DeleteVrfMetadata {
-	return o.Operation.Metadata().(*baremetal.DeleteVrfMetadata)
+	metadata, _ := o.Operation.Metadata().(*baremetal.DeleteVrfMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -205,7 +210,8 @@ func (c vrfClient) Delete(ctx context.Context, in *baremetal.DeleteVrfRequest, o
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*baremetal.DeleteVrfMetadata).GetVrfId()
+			typed, _ := metadata.(*baremetal.DeleteVrfMetadata)
+			return typed.GetVrfId()
 		},
 		MetadataType: (*baremetal.DeleteVrfMetadata)(nil),
 		ResponseType: (*emptypb.Empty)(nil),

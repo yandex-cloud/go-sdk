@@ -47,7 +47,8 @@ type ProductInstanceClaimOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ProductInstanceClaimOperation) Metadata() *saas.ClaimProductInstanceMetadata {
-	return o.Operation.Metadata().(*saas.ClaimProductInstanceMetadata)
+	metadata, _ := o.Operation.Metadata().(*saas.ClaimProductInstanceMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -83,7 +84,8 @@ func (c productInstanceClient) Claim(ctx context.Context, in *saas.ClaimProductI
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*saas.ClaimProductInstanceMetadata).GetProductInstanceId()
+			typed, _ := metadata.(*saas.ClaimProductInstanceMetadata)
+			return typed.GetProductInstanceId()
 		},
 		MetadataType: (*saas.ClaimProductInstanceMetadata)(nil),
 		ResponseType: (*saas.ProductInstance)(nil),

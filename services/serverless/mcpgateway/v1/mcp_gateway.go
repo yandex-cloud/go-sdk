@@ -65,7 +65,8 @@ type McpGatewayCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *McpGatewayCreateOperation) Metadata() *mcpgateway.CreateMcpGatewayMetadata {
-	return o.Operation.Metadata().(*mcpgateway.CreateMcpGatewayMetadata)
+	metadata, _ := o.Operation.Metadata().(*mcpgateway.CreateMcpGatewayMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -101,7 +102,8 @@ func (c mcpGatewayClient) Create(ctx context.Context, in *mcpgateway.CreateMcpGa
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*mcpgateway.CreateMcpGatewayMetadata).GetMcpGatewayId()
+			typed, _ := metadata.(*mcpgateway.CreateMcpGatewayMetadata)
+			return typed.GetMcpGatewayId()
 		},
 		MetadataType: (*mcpgateway.CreateMcpGatewayMetadata)(nil),
 		ResponseType: (*mcpgateway.McpGateway)(nil),
@@ -119,7 +121,8 @@ type McpGatewayUpdateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *McpGatewayUpdateOperation) Metadata() *mcpgateway.UpdateMcpGatewayMetadata {
-	return o.Operation.Metadata().(*mcpgateway.UpdateMcpGatewayMetadata)
+	metadata, _ := o.Operation.Metadata().(*mcpgateway.UpdateMcpGatewayMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -155,7 +158,8 @@ func (c mcpGatewayClient) Update(ctx context.Context, in *mcpgateway.UpdateMcpGa
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*mcpgateway.UpdateMcpGatewayMetadata).GetMcpGatewayId()
+			typed, _ := metadata.(*mcpgateway.UpdateMcpGatewayMetadata)
+			return typed.GetMcpGatewayId()
 		},
 		MetadataType: (*mcpgateway.UpdateMcpGatewayMetadata)(nil),
 		ResponseType: (*mcpgateway.McpGateway)(nil),
@@ -173,7 +177,8 @@ type McpGatewayDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *McpGatewayDeleteOperation) Metadata() *mcpgateway.DeleteMcpGatewayMetadata {
-	return o.Operation.Metadata().(*mcpgateway.DeleteMcpGatewayMetadata)
+	metadata, _ := o.Operation.Metadata().(*mcpgateway.DeleteMcpGatewayMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -209,7 +214,8 @@ func (c mcpGatewayClient) Delete(ctx context.Context, in *mcpgateway.DeleteMcpGa
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*mcpgateway.DeleteMcpGatewayMetadata).GetMcpGatewayId()
+			typed, _ := metadata.(*mcpgateway.DeleteMcpGatewayMetadata)
+			return typed.GetMcpGatewayId()
 		},
 		MetadataType: (*mcpgateway.DeleteMcpGatewayMetadata)(nil),
 		ResponseType: (*emptypb.Empty)(nil),
@@ -245,7 +251,8 @@ type McpGatewaySetAccessBindingsOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *McpGatewaySetAccessBindingsOperation) Metadata() *access.SetAccessBindingsMetadata {
-	return o.Operation.Metadata().(*access.SetAccessBindingsMetadata)
+	metadata, _ := o.Operation.Metadata().(*access.SetAccessBindingsMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -279,7 +286,11 @@ func (c mcpGatewayClient) SetAccessBindings(ctx context.Context, in *access.SetA
 		return nil, err
 	}
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
-		Poll:         c.pollOperation,
+		Poll: c.pollOperation,
+		GetResourceID: func(metadata proto.Message) string {
+			typed, _ := metadata.(*access.SetAccessBindingsMetadata)
+			return typed.GetResourceId()
+		},
 		MetadataType: (*access.SetAccessBindingsMetadata)(nil),
 		ResponseType: (*emptypb.Empty)(nil),
 	})
@@ -296,7 +307,8 @@ type McpGatewayUpdateAccessBindingsOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *McpGatewayUpdateAccessBindingsOperation) Metadata() *access.UpdateAccessBindingsMetadata {
-	return o.Operation.Metadata().(*access.UpdateAccessBindingsMetadata)
+	metadata, _ := o.Operation.Metadata().(*access.UpdateAccessBindingsMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -330,7 +342,11 @@ func (c mcpGatewayClient) UpdateAccessBindings(ctx context.Context, in *access.U
 		return nil, err
 	}
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
-		Poll:         c.pollOperation,
+		Poll: c.pollOperation,
+		GetResourceID: func(metadata proto.Message) string {
+			typed, _ := metadata.(*access.UpdateAccessBindingsMetadata)
+			return typed.GetResourceId()
+		},
 		MetadataType: (*access.UpdateAccessBindingsMetadata)(nil),
 		ResponseType: (*emptypb.Empty)(nil),
 	})

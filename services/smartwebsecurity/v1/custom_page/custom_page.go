@@ -60,7 +60,8 @@ type CustomPageCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *CustomPageCreateOperation) Metadata() *custom_page.CreateCustomPageMetadata {
-	return o.Operation.Metadata().(*custom_page.CreateCustomPageMetadata)
+	metadata, _ := o.Operation.Metadata().(*custom_page.CreateCustomPageMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -96,7 +97,8 @@ func (c customPageClient) Create(ctx context.Context, in *custom_page.CreateCust
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*custom_page.CreateCustomPageMetadata).GetCustomPageId()
+			typed, _ := metadata.(*custom_page.CreateCustomPageMetadata)
+			return typed.GetCustomPageId()
 		},
 		MetadataType: (*custom_page.CreateCustomPageMetadata)(nil),
 		ResponseType: (*custom_page.CustomPage)(nil),
@@ -114,7 +116,8 @@ type CustomPageUpdateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *CustomPageUpdateOperation) Metadata() *custom_page.UpdateCustomPageMetadata {
-	return o.Operation.Metadata().(*custom_page.UpdateCustomPageMetadata)
+	metadata, _ := o.Operation.Metadata().(*custom_page.UpdateCustomPageMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -150,7 +153,8 @@ func (c customPageClient) Update(ctx context.Context, in *custom_page.UpdateCust
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*custom_page.UpdateCustomPageMetadata).GetCustomPageId()
+			typed, _ := metadata.(*custom_page.UpdateCustomPageMetadata)
+			return typed.GetCustomPageId()
 		},
 		MetadataType: (*custom_page.UpdateCustomPageMetadata)(nil),
 		ResponseType: (*custom_page.CustomPage)(nil),
@@ -168,7 +172,8 @@ type CustomPageDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *CustomPageDeleteOperation) Metadata() *custom_page.DeleteCustomPageMetadata {
-	return o.Operation.Metadata().(*custom_page.DeleteCustomPageMetadata)
+	metadata, _ := o.Operation.Metadata().(*custom_page.DeleteCustomPageMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -204,7 +209,8 @@ func (c customPageClient) Delete(ctx context.Context, in *custom_page.DeleteCust
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*custom_page.DeleteCustomPageMetadata).GetCustomPageId()
+			typed, _ := metadata.(*custom_page.DeleteCustomPageMetadata)
+			return typed.GetCustomPageId()
 		},
 		MetadataType: (*custom_page.DeleteCustomPageMetadata)(nil),
 		ResponseType: (*emptypb.Empty)(nil),

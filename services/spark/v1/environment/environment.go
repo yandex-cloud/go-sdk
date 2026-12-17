@@ -81,7 +81,8 @@ type EnvironmentCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *EnvironmentCreateOperation) Metadata() *environment.CreateEnvironmentMetadata {
-	return o.Operation.Metadata().(*environment.CreateEnvironmentMetadata)
+	metadata, _ := o.Operation.Metadata().(*environment.CreateEnvironmentMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -117,7 +118,8 @@ func (c environmentClient) Create(ctx context.Context, in *environment.CreateEnv
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*environment.CreateEnvironmentMetadata).GetEnvironmentId()
+			typed, _ := metadata.(*environment.CreateEnvironmentMetadata)
+			return typed.GetEnvironmentId()
 		},
 		MetadataType: (*environment.CreateEnvironmentMetadata)(nil),
 		ResponseType: (*environment.Environment)(nil),
@@ -135,7 +137,8 @@ type EnvironmentUpdateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *EnvironmentUpdateOperation) Metadata() *environment.UpdateEnvironmentMetadata {
-	return o.Operation.Metadata().(*environment.UpdateEnvironmentMetadata)
+	metadata, _ := o.Operation.Metadata().(*environment.UpdateEnvironmentMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -171,7 +174,8 @@ func (c environmentClient) Update(ctx context.Context, in *environment.UpdateEnv
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*environment.UpdateEnvironmentMetadata).GetEnvironmentId()
+			typed, _ := metadata.(*environment.UpdateEnvironmentMetadata)
+			return typed.GetEnvironmentId()
 		},
 		MetadataType: (*environment.UpdateEnvironmentMetadata)(nil),
 		ResponseType: (*environment.Environment)(nil),
@@ -189,7 +193,8 @@ type EnvironmentDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *EnvironmentDeleteOperation) Metadata() *environment.DeleteEnvironmentMetadata {
-	return o.Operation.Metadata().(*environment.DeleteEnvironmentMetadata)
+	metadata, _ := o.Operation.Metadata().(*environment.DeleteEnvironmentMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -225,7 +230,8 @@ func (c environmentClient) Delete(ctx context.Context, in *environment.DeleteEnv
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*environment.DeleteEnvironmentMetadata).GetEnvironmentId()
+			typed, _ := metadata.(*environment.DeleteEnvironmentMetadata)
+			return typed.GetEnvironmentId()
 		},
 		MetadataType: (*environment.DeleteEnvironmentMetadata)(nil),
 		ResponseType: (*emptypb.Empty)(nil),

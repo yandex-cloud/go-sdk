@@ -59,7 +59,8 @@ type DatabaseCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *DatabaseCreateOperation) Metadata() *mongodb.CreateDatabaseMetadata {
-	return o.Operation.Metadata().(*mongodb.CreateDatabaseMetadata)
+	metadata, _ := o.Operation.Metadata().(*mongodb.CreateDatabaseMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -110,7 +111,8 @@ type DatabaseUpdateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *DatabaseUpdateOperation) Metadata() *mongodb.UpdateDatabaseMetadata {
-	return o.Operation.Metadata().(*mongodb.UpdateDatabaseMetadata)
+	metadata, _ := o.Operation.Metadata().(*mongodb.UpdateDatabaseMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -161,7 +163,8 @@ type DatabaseDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *DatabaseDeleteOperation) Metadata() *mongodb.DeleteDatabaseMetadata {
-	return o.Operation.Metadata().(*mongodb.DeleteDatabaseMetadata)
+	metadata, _ := o.Operation.Metadata().(*mongodb.DeleteDatabaseMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

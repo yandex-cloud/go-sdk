@@ -42,7 +42,8 @@ type ConfigCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ConfigCreateOperation) Metadata() *api.CreateConfigMetadata {
-	return o.Operation.Metadata().(*api.CreateConfigMetadata)
+	metadata, _ := o.Operation.Metadata().(*api.CreateConfigMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -78,7 +79,8 @@ func (c configClient) Create(ctx context.Context, in *api.CreateConfigRequest, o
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*api.CreateConfigMetadata).GetConfigId()
+			typed, _ := metadata.(*api.CreateConfigMetadata)
+			return typed.GetConfigId()
 		},
 		MetadataType: (*api.CreateConfigMetadata)(nil),
 		ResponseType: (*config.Config)(nil),
@@ -114,7 +116,8 @@ type ConfigDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ConfigDeleteOperation) Metadata() *api.DeleteConfigMetadata {
-	return o.Operation.Metadata().(*api.DeleteConfigMetadata)
+	metadata, _ := o.Operation.Metadata().(*api.DeleteConfigMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -150,7 +153,8 @@ func (c configClient) Delete(ctx context.Context, in *api.DeleteConfigRequest, o
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*api.DeleteConfigMetadata).GetConfigId()
+			typed, _ := metadata.(*api.DeleteConfigMetadata)
+			return typed.GetConfigId()
 		},
 		MetadataType: (*api.DeleteConfigMetadata)(nil),
 		ResponseType: (*emptypb.Empty)(nil),

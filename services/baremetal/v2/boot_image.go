@@ -61,7 +61,8 @@ type BootImageCreateBootImageOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *BootImageCreateBootImageOperation) Metadata() *baremetal.CreateBootImageMetadata {
-	return o.Operation.Metadata().(*baremetal.CreateBootImageMetadata)
+	metadata, _ := o.Operation.Metadata().(*baremetal.CreateBootImageMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -97,7 +98,8 @@ func (c bootImageClient) CreateBootImage(ctx context.Context, in *baremetal.Crea
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*baremetal.CreateBootImageMetadata).GetBootImageId()
+			typed, _ := metadata.(*baremetal.CreateBootImageMetadata)
+			return typed.GetBootImageId()
 		},
 		MetadataType: (*baremetal.CreateBootImageMetadata)(nil),
 		ResponseType: (*baremetal.BootImage)(nil),
@@ -115,7 +117,8 @@ type BootImageUpdateBootImageOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *BootImageUpdateBootImageOperation) Metadata() *baremetal.UpdateBootImageMetadata {
-	return o.Operation.Metadata().(*baremetal.UpdateBootImageMetadata)
+	metadata, _ := o.Operation.Metadata().(*baremetal.UpdateBootImageMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -151,7 +154,8 @@ func (c bootImageClient) UpdateBootImage(ctx context.Context, in *baremetal.Upda
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*baremetal.UpdateBootImageMetadata).GetBootImageId()
+			typed, _ := metadata.(*baremetal.UpdateBootImageMetadata)
+			return typed.GetBootImageId()
 		},
 		MetadataType: (*baremetal.UpdateBootImageMetadata)(nil),
 		ResponseType: (*baremetal.BootImage)(nil),
@@ -169,7 +173,8 @@ type BootImageDeleteBootImageOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *BootImageDeleteBootImageOperation) Metadata() *baremetal.DeleteBootImageMetadata {
-	return o.Operation.Metadata().(*baremetal.DeleteBootImageMetadata)
+	metadata, _ := o.Operation.Metadata().(*baremetal.DeleteBootImageMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -205,7 +210,8 @@ func (c bootImageClient) DeleteBootImage(ctx context.Context, in *baremetal.Dele
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*baremetal.DeleteBootImageMetadata).GetBootImageId()
+			typed, _ := metadata.(*baremetal.DeleteBootImageMetadata)
+			return typed.GetBootImageId()
 		},
 		MetadataType: (*baremetal.DeleteBootImageMetadata)(nil),
 		ResponseType: (*emptypb.Empty)(nil),

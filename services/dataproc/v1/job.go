@@ -50,7 +50,8 @@ type JobCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *JobCreateOperation) Metadata() *dataproc.CreateJobMetadata {
-	return o.Operation.Metadata().(*dataproc.CreateJobMetadata)
+	metadata, _ := o.Operation.Metadata().(*dataproc.CreateJobMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -86,7 +87,8 @@ func (c jobClient) Create(ctx context.Context, in *dataproc.CreateJobRequest, op
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*dataproc.CreateJobMetadata).GetJobId()
+			typed, _ := metadata.(*dataproc.CreateJobMetadata)
+			return typed.GetJobId()
 		},
 		MetadataType: (*dataproc.CreateJobMetadata)(nil),
 		ResponseType: (*dataproc.Job)(nil),
@@ -122,7 +124,8 @@ type JobCancelOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *JobCancelOperation) Metadata() *dataproc.CreateJobMetadata {
-	return o.Operation.Metadata().(*dataproc.CreateJobMetadata)
+	metadata, _ := o.Operation.Metadata().(*dataproc.CreateJobMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -158,7 +161,8 @@ func (c jobClient) Cancel(ctx context.Context, in *dataproc.CancelJobRequest, op
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*dataproc.CreateJobMetadata).GetJobId()
+			typed, _ := metadata.(*dataproc.CreateJobMetadata)
+			return typed.GetJobId()
 		},
 		MetadataType: (*dataproc.CreateJobMetadata)(nil),
 		ResponseType: (*dataproc.Job)(nil),

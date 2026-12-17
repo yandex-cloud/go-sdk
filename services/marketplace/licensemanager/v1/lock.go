@@ -70,7 +70,8 @@ type LockCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *LockCreateOperation) Metadata() *licensemanager.CreateLockMetadata {
-	return o.Operation.Metadata().(*licensemanager.CreateLockMetadata)
+	metadata, _ := o.Operation.Metadata().(*licensemanager.CreateLockMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -106,7 +107,8 @@ func (c lockClient) Create(ctx context.Context, in *licensemanager.CreateLockReq
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*licensemanager.CreateLockMetadata).GetLockId()
+			typed, _ := metadata.(*licensemanager.CreateLockMetadata)
+			return typed.GetLockId()
 		},
 		MetadataType: (*licensemanager.CreateLockMetadata)(nil),
 		ResponseType: (*licensemanager.Lock)(nil),
@@ -124,7 +126,8 @@ type LockEnsureOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *LockEnsureOperation) Metadata() *licensemanager.EnsureLockMetadata {
-	return o.Operation.Metadata().(*licensemanager.EnsureLockMetadata)
+	metadata, _ := o.Operation.Metadata().(*licensemanager.EnsureLockMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -160,7 +163,8 @@ func (c lockClient) Ensure(ctx context.Context, in *licensemanager.EnsureLockReq
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*licensemanager.EnsureLockMetadata).GetLockId()
+			typed, _ := metadata.(*licensemanager.EnsureLockMetadata)
+			return typed.GetLockId()
 		},
 		MetadataType: (*licensemanager.EnsureLockMetadata)(nil),
 		ResponseType: (*licensemanager.Lock)(nil),
@@ -178,7 +182,8 @@ type LockDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *LockDeleteOperation) Metadata() *licensemanager.DeleteLockMetadata {
-	return o.Operation.Metadata().(*licensemanager.DeleteLockMetadata)
+	metadata, _ := o.Operation.Metadata().(*licensemanager.DeleteLockMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -214,7 +219,8 @@ func (c lockClient) Delete(ctx context.Context, in *licensemanager.DeleteLockReq
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*licensemanager.DeleteLockMetadata).GetLockId()
+			typed, _ := metadata.(*licensemanager.DeleteLockMetadata)
+			return typed.GetLockId()
 		},
 		MetadataType: (*licensemanager.DeleteLockMetadata)(nil),
 		ResponseType: (*emptypb.Empty)(nil),

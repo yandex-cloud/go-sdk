@@ -59,7 +59,8 @@ type FormatSchemaCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *FormatSchemaCreateOperation) Metadata() *clickhouse.CreateFormatSchemaMetadata {
-	return o.Operation.Metadata().(*clickhouse.CreateFormatSchemaMetadata)
+	metadata, _ := o.Operation.Metadata().(*clickhouse.CreateFormatSchemaMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -110,7 +111,8 @@ type FormatSchemaUpdateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *FormatSchemaUpdateOperation) Metadata() *clickhouse.UpdateFormatSchemaMetadata {
-	return o.Operation.Metadata().(*clickhouse.UpdateFormatSchemaMetadata)
+	metadata, _ := o.Operation.Metadata().(*clickhouse.UpdateFormatSchemaMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -161,7 +163,8 @@ type FormatSchemaDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *FormatSchemaDeleteOperation) Metadata() *clickhouse.DeleteFormatSchemaMetadata {
-	return o.Operation.Metadata().(*clickhouse.DeleteFormatSchemaMetadata)
+	metadata, _ := o.Operation.Metadata().(*clickhouse.DeleteFormatSchemaMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

@@ -60,7 +60,8 @@ type PrivateCloudConnectionCreatePrivateCloudConnectionOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *PrivateCloudConnectionCreatePrivateCloudConnectionOperation) Metadata() *baremetal.CreatePrivateCloudConnectionMetadata {
-	return o.Operation.Metadata().(*baremetal.CreatePrivateCloudConnectionMetadata)
+	metadata, _ := o.Operation.Metadata().(*baremetal.CreatePrivateCloudConnectionMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -96,7 +97,8 @@ func (c privateCloudConnectionClient) CreatePrivateCloudConnection(ctx context.C
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*baremetal.CreatePrivateCloudConnectionMetadata).GetPrivateCloudConnectionId()
+			typed, _ := metadata.(*baremetal.CreatePrivateCloudConnectionMetadata)
+			return typed.GetPrivateCloudConnectionId()
 		},
 		MetadataType: (*baremetal.CreatePrivateCloudConnectionMetadata)(nil),
 		ResponseType: (*baremetal.PrivateCloudConnection)(nil),
@@ -114,7 +116,8 @@ type PrivateCloudConnectionUpdatePrivateCloudConnectionOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *PrivateCloudConnectionUpdatePrivateCloudConnectionOperation) Metadata() *baremetal.UpdatePrivateCloudConnectionMetadata {
-	return o.Operation.Metadata().(*baremetal.UpdatePrivateCloudConnectionMetadata)
+	metadata, _ := o.Operation.Metadata().(*baremetal.UpdatePrivateCloudConnectionMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -150,7 +153,8 @@ func (c privateCloudConnectionClient) UpdatePrivateCloudConnection(ctx context.C
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*baremetal.UpdatePrivateCloudConnectionMetadata).GetPrivateCloudConnectionId()
+			typed, _ := metadata.(*baremetal.UpdatePrivateCloudConnectionMetadata)
+			return typed.GetPrivateCloudConnectionId()
 		},
 		MetadataType: (*baremetal.UpdatePrivateCloudConnectionMetadata)(nil),
 		ResponseType: (*baremetal.PrivateCloudConnection)(nil),
@@ -168,7 +172,8 @@ type PrivateCloudConnectionDeletePrivateCloudConnectionOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *PrivateCloudConnectionDeletePrivateCloudConnectionOperation) Metadata() *baremetal.DeletePrivateCloudConnectionMetadata {
-	return o.Operation.Metadata().(*baremetal.DeletePrivateCloudConnectionMetadata)
+	metadata, _ := o.Operation.Metadata().(*baremetal.DeletePrivateCloudConnectionMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -204,7 +209,8 @@ func (c privateCloudConnectionClient) DeletePrivateCloudConnection(ctx context.C
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*baremetal.DeletePrivateCloudConnectionMetadata).GetPrivateCloudConnectionId()
+			typed, _ := metadata.(*baremetal.DeletePrivateCloudConnectionMetadata)
+			return typed.GetPrivateCloudConnectionId()
 		},
 		MetadataType: (*baremetal.DeletePrivateCloudConnectionMetadata)(nil),
 		ResponseType: (*emptypb.Empty)(nil),

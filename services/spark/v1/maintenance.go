@@ -57,7 +57,8 @@ type MaintenanceRescheduleOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *MaintenanceRescheduleOperation) Metadata() *spark.RescheduleMaintenanceV2Metadata {
-	return o.Operation.Metadata().(*spark.RescheduleMaintenanceV2Metadata)
+	metadata, _ := o.Operation.Metadata().(*spark.RescheduleMaintenanceV2Metadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

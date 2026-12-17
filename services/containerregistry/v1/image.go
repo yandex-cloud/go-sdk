@@ -58,7 +58,8 @@ type ImageDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ImageDeleteOperation) Metadata() *containerregistry.DeleteImageMetadata {
-	return o.Operation.Metadata().(*containerregistry.DeleteImageMetadata)
+	metadata, _ := o.Operation.Metadata().(*containerregistry.DeleteImageMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -94,7 +95,8 @@ func (c imageClient) Delete(ctx context.Context, in *containerregistry.DeleteIma
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*containerregistry.DeleteImageMetadata).GetImageId()
+			typed, _ := metadata.(*containerregistry.DeleteImageMetadata)
+			return typed.GetImageId()
 		},
 		MetadataType: (*containerregistry.DeleteImageMetadata)(nil),
 		ResponseType: (*emptypb.Empty)(nil),

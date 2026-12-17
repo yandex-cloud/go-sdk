@@ -38,7 +38,8 @@ type LicenseServerRegisterOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *LicenseServerRegisterOperation) Metadata() *stacklandlicenseapi.RegisterLicenseServerMetadata {
-	return o.Operation.Metadata().(*stacklandlicenseapi.RegisterLicenseServerMetadata)
+	metadata, _ := o.Operation.Metadata().(*stacklandlicenseapi.RegisterLicenseServerMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -89,7 +90,8 @@ type LicenseServerSyncUsageOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *LicenseServerSyncUsageOperation) Metadata() *stacklandlicenseapi.SyncUsageMetadata {
-	return o.Operation.Metadata().(*stacklandlicenseapi.SyncUsageMetadata)
+	metadata, _ := o.Operation.Metadata().(*stacklandlicenseapi.SyncUsageMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -125,7 +127,8 @@ func (c licenseServerClient) SyncUsage(ctx context.Context, in *stacklandlicense
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*stacklandlicenseapi.SyncUsageMetadata).GetLicenseServerId()
+			typed, _ := metadata.(*stacklandlicenseapi.SyncUsageMetadata)
+			return typed.GetLicenseServerId()
 		},
 		MetadataType: (*stacklandlicenseapi.SyncUsageMetadata)(nil),
 		ResponseType: (*stacklandlicenseapi.SyncUsageResult)(nil),

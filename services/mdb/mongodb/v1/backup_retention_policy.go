@@ -69,7 +69,8 @@ type BackupRetentionPolicyCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *BackupRetentionPolicyCreateOperation) Metadata() *mdb.CreateBackupRetentionPolicyMetadata {
-	return o.Operation.Metadata().(*mdb.CreateBackupRetentionPolicyMetadata)
+	metadata, _ := o.Operation.Metadata().(*mdb.CreateBackupRetentionPolicyMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -120,7 +121,8 @@ type BackupRetentionPolicyDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *BackupRetentionPolicyDeleteOperation) Metadata() *mdb.DeleteBackupRetentionPolicyMetadata {
-	return o.Operation.Metadata().(*mdb.DeleteBackupRetentionPolicyMetadata)
+	metadata, _ := o.Operation.Metadata().(*mdb.DeleteBackupRetentionPolicyMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

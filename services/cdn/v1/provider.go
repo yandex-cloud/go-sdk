@@ -38,7 +38,8 @@ type ProviderActivateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ProviderActivateOperation) Metadata() *cdn.ActivateProviderMetadata {
-	return o.Operation.Metadata().(*cdn.ActivateProviderMetadata)
+	metadata, _ := o.Operation.Metadata().(*cdn.ActivateProviderMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

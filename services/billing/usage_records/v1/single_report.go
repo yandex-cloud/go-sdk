@@ -37,7 +37,8 @@ type SingleReportExportSingleReportOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *SingleReportExportSingleReportOperation) Metadata() *usage_records.ExportSingleReportMetadata {
-	return o.Operation.Metadata().(*usage_records.ExportSingleReportMetadata)
+	metadata, _ := o.Operation.Metadata().(*usage_records.ExportSingleReportMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -88,7 +89,8 @@ type SingleReportGetDetailedPDFOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *SingleReportGetDetailedPDFOperation) Metadata() *usage_records.PdfReportMetadata {
-	return o.Operation.Metadata().(*usage_records.PdfReportMetadata)
+	metadata, _ := o.Operation.Metadata().(*usage_records.PdfReportMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

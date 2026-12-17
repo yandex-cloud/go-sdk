@@ -58,7 +58,8 @@ type LockEnsureOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *LockEnsureOperation) Metadata() *saas.EnsureLockMetadata {
-	return o.Operation.Metadata().(*saas.EnsureLockMetadata)
+	metadata, _ := o.Operation.Metadata().(*saas.EnsureLockMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -94,7 +95,8 @@ func (c lockClient) Ensure(ctx context.Context, in *saas.EnsureLockRequest, opts
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*saas.EnsureLockMetadata).GetLockId()
+			typed, _ := metadata.(*saas.EnsureLockMetadata)
+			return typed.GetLockId()
 		},
 		MetadataType: (*saas.EnsureLockMetadata)(nil),
 		ResponseType: (*licensemanager.Lock)(nil),

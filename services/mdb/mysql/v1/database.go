@@ -59,7 +59,8 @@ type DatabaseCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *DatabaseCreateOperation) Metadata() *mysql.CreateDatabaseMetadata {
-	return o.Operation.Metadata().(*mysql.CreateDatabaseMetadata)
+	metadata, _ := o.Operation.Metadata().(*mysql.CreateDatabaseMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -110,7 +111,8 @@ type DatabaseUpdateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *DatabaseUpdateOperation) Metadata() *mysql.UpdateDatabaseMetadata {
-	return o.Operation.Metadata().(*mysql.UpdateDatabaseMetadata)
+	metadata, _ := o.Operation.Metadata().(*mysql.UpdateDatabaseMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -161,7 +163,8 @@ type DatabaseDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *DatabaseDeleteOperation) Metadata() *mysql.DeleteDatabaseMetadata {
-	return o.Operation.Metadata().(*mysql.DeleteDatabaseMetadata)
+	metadata, _ := o.Operation.Metadata().(*mysql.DeleteDatabaseMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

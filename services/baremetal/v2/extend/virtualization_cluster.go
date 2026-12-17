@@ -58,7 +58,8 @@ type VirtualizationClusterUpdateVirtualizationClusterOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *VirtualizationClusterUpdateVirtualizationClusterOperation) Metadata() *extend.UpdateVirtualizationClusterMetadata {
-	return o.Operation.Metadata().(*extend.UpdateVirtualizationClusterMetadata)
+	metadata, _ := o.Operation.Metadata().(*extend.UpdateVirtualizationClusterMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -94,7 +95,8 @@ func (c virtualizationClusterClient) UpdateVirtualizationCluster(ctx context.Con
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*extend.UpdateVirtualizationClusterMetadata).GetVirtualizationClusterId()
+			typed, _ := metadata.(*extend.UpdateVirtualizationClusterMetadata)
+			return typed.GetVirtualizationClusterId()
 		},
 		MetadataType: (*extend.UpdateVirtualizationClusterMetadata)(nil),
 		ResponseType: (*extend.VirtualizationCluster)(nil),

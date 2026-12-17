@@ -59,7 +59,8 @@ type UserCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *UserCreateOperation) Metadata() *spqr.CreateUserMetadata {
-	return o.Operation.Metadata().(*spqr.CreateUserMetadata)
+	metadata, _ := o.Operation.Metadata().(*spqr.CreateUserMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -110,7 +111,8 @@ type UserUpdateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *UserUpdateOperation) Metadata() *spqr.UpdateUserMetadata {
-	return o.Operation.Metadata().(*spqr.UpdateUserMetadata)
+	metadata, _ := o.Operation.Metadata().(*spqr.UpdateUserMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -161,7 +163,8 @@ type UserDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *UserDeleteOperation) Metadata() *spqr.DeleteUserMetadata {
-	return o.Operation.Metadata().(*spqr.DeleteUserMetadata)
+	metadata, _ := o.Operation.Metadata().(*spqr.DeleteUserMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

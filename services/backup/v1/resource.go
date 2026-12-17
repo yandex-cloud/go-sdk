@@ -62,7 +62,8 @@ type ResourceDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ResourceDeleteOperation) Metadata() *backup.DeleteResourceMetadata {
-	return o.Operation.Metadata().(*backup.DeleteResourceMetadata)
+	metadata, _ := o.Operation.Metadata().(*backup.DeleteResourceMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -131,7 +132,8 @@ type ResourceCreateDirectoryOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ResourceCreateDirectoryOperation) Metadata() *backup.CreateDirectoryMetadata {
-	return o.Operation.Metadata().(*backup.CreateDirectoryMetadata)
+	metadata, _ := o.Operation.Metadata().(*backup.CreateDirectoryMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

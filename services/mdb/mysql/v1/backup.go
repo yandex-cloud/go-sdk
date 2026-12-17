@@ -58,7 +58,8 @@ type BackupDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *BackupDeleteOperation) Metadata() *mysql.DeleteBackupMetadata {
-	return o.Operation.Metadata().(*mysql.DeleteBackupMetadata)
+	metadata, _ := o.Operation.Metadata().(*mysql.DeleteBackupMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -94,7 +95,8 @@ func (c backupClient) Delete(ctx context.Context, in *mysql.DeleteBackupRequest,
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*mysql.DeleteBackupMetadata).GetBackupId()
+			typed, _ := metadata.(*mysql.DeleteBackupMetadata)
+			return typed.GetBackupId()
 		},
 		MetadataType: (*mysql.DeleteBackupMetadata)(nil),
 		ResponseType: (*emptypb.Empty)(nil),

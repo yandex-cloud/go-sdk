@@ -47,7 +47,8 @@ type TestUpdateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *TestUpdateOperation) Metadata() *agent.UpdateTestMetadata {
-	return o.Operation.Metadata().(*agent.UpdateTestMetadata)
+	metadata, _ := o.Operation.Metadata().(*agent.UpdateTestMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -83,7 +84,8 @@ func (c testClient) Update(ctx context.Context, in *agent.UpdateTestRequest, opt
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*agent.UpdateTestMetadata).GetTestId()
+			typed, _ := metadata.(*agent.UpdateTestMetadata)
+			return typed.GetTestId()
 		},
 		MetadataType: (*agent.UpdateTestMetadata)(nil),
 		ResponseType: (*agent.Test)(nil),

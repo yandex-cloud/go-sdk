@@ -58,7 +58,8 @@ type DatabaseCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *DatabaseCreateOperation) Metadata() *spqr.CreateDatabaseMetadata {
-	return o.Operation.Metadata().(*spqr.CreateDatabaseMetadata)
+	metadata, _ := o.Operation.Metadata().(*spqr.CreateDatabaseMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -109,7 +110,8 @@ type DatabaseDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *DatabaseDeleteOperation) Metadata() *spqr.DeleteDatabaseMetadata {
-	return o.Operation.Metadata().(*spqr.DeleteDatabaseMetadata)
+	metadata, _ := o.Operation.Metadata().(*spqr.DeleteDatabaseMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

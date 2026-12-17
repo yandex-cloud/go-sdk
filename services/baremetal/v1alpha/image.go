@@ -61,7 +61,8 @@ type ImageCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ImageCreateOperation) Metadata() *baremetal.CreateImageMetadata {
-	return o.Operation.Metadata().(*baremetal.CreateImageMetadata)
+	metadata, _ := o.Operation.Metadata().(*baremetal.CreateImageMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -97,7 +98,8 @@ func (c imageClient) Create(ctx context.Context, in *baremetal.CreateImageReques
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*baremetal.CreateImageMetadata).GetImageId()
+			typed, _ := metadata.(*baremetal.CreateImageMetadata)
+			return typed.GetImageId()
 		},
 		MetadataType: (*baremetal.CreateImageMetadata)(nil),
 		ResponseType: (*baremetal.Image)(nil),
@@ -115,7 +117,8 @@ type ImageUpdateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ImageUpdateOperation) Metadata() *baremetal.UpdateImageMetadata {
-	return o.Operation.Metadata().(*baremetal.UpdateImageMetadata)
+	metadata, _ := o.Operation.Metadata().(*baremetal.UpdateImageMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -151,7 +154,8 @@ func (c imageClient) Update(ctx context.Context, in *baremetal.UpdateImageReques
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*baremetal.UpdateImageMetadata).GetImageId()
+			typed, _ := metadata.(*baremetal.UpdateImageMetadata)
+			return typed.GetImageId()
 		},
 		MetadataType: (*baremetal.UpdateImageMetadata)(nil),
 		ResponseType: (*baremetal.Image)(nil),
@@ -169,7 +173,8 @@ type ImageDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ImageDeleteOperation) Metadata() *baremetal.DeleteImageMetadata {
-	return o.Operation.Metadata().(*baremetal.DeleteImageMetadata)
+	metadata, _ := o.Operation.Metadata().(*baremetal.DeleteImageMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -205,7 +210,8 @@ func (c imageClient) Delete(ctx context.Context, in *baremetal.DeleteImageReques
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*baremetal.DeleteImageMetadata).GetImageId()
+			typed, _ := metadata.(*baremetal.DeleteImageMetadata)
+			return typed.GetImageId()
 		},
 		MetadataType: (*baremetal.DeleteImageMetadata)(nil),
 		ResponseType: (*emptypb.Empty)(nil),

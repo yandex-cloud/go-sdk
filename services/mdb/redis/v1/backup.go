@@ -58,7 +58,8 @@ type BackupDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *BackupDeleteOperation) Metadata() *redis.DeleteBackupMetadata {
-	return o.Operation.Metadata().(*redis.DeleteBackupMetadata)
+	metadata, _ := o.Operation.Metadata().(*redis.DeleteBackupMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -94,7 +95,8 @@ func (c backupClient) Delete(ctx context.Context, in *redis.DeleteBackupRequest,
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*redis.DeleteBackupMetadata).GetBackupId()
+			typed, _ := metadata.(*redis.DeleteBackupMetadata)
+			return typed.GetBackupId()
 		},
 		MetadataType: (*redis.DeleteBackupMetadata)(nil),
 		ResponseType: (*emptypb.Empty)(nil),

@@ -41,6 +41,7 @@ var DynamicEndpoints = map[protoreflect.FullName]string{
 	protoreflect.FullName("yandex.cloud.certificatemanager.v1.privateca.TemplateService"):                    "certificate-manager-private-ca",
 	protoreflect.FullName("yandex.cloud.cic.v1"):                                                             "cic",
 	protoreflect.FullName("yandex.cloud.cloudapps.marketplace.v1alpha"):                                      "cloudapps",
+	protoreflect.FullName("yandex.cloud.cloudapps.v1alpha"):                                                  "cloudapps",
 	protoreflect.FullName("yandex.cloud.cloudapps.workload.v1"):                                              "cloudapps",
 	protoreflect.FullName("yandex.cloud.cloudregistry.v1"):                                                   "cloud-registry",
 	protoreflect.FullName("yandex.cloud.cloudrouter.v1"):                                                     "cloudrouter",

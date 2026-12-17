@@ -59,7 +59,8 @@ type MlModelCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *MlModelCreateOperation) Metadata() *clickhouse.CreateMlModelMetadata {
-	return o.Operation.Metadata().(*clickhouse.CreateMlModelMetadata)
+	metadata, _ := o.Operation.Metadata().(*clickhouse.CreateMlModelMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -110,7 +111,8 @@ type MlModelUpdateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *MlModelUpdateOperation) Metadata() *clickhouse.UpdateMlModelMetadata {
-	return o.Operation.Metadata().(*clickhouse.UpdateMlModelMetadata)
+	metadata, _ := o.Operation.Metadata().(*clickhouse.UpdateMlModelMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -161,7 +163,8 @@ type MlModelDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *MlModelDeleteOperation) Metadata() *clickhouse.DeleteMlModelMetadata {
-	return o.Operation.Metadata().(*clickhouse.DeleteMlModelMetadata)
+	metadata, _ := o.Operation.Metadata().(*clickhouse.DeleteMlModelMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

@@ -60,7 +60,8 @@ type ClusterExtensionCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ClusterExtensionCreateOperation) Metadata() *clickhouse.CreateClusterExtensionMetadata {
-	return o.Operation.Metadata().(*clickhouse.CreateClusterExtensionMetadata)
+	metadata, _ := o.Operation.Metadata().(*clickhouse.CreateClusterExtensionMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -111,7 +112,8 @@ type ClusterExtensionDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ClusterExtensionDeleteOperation) Metadata() *clickhouse.DeleteClusterExtensionMetadata {
-	return o.Operation.Metadata().(*clickhouse.DeleteClusterExtensionMetadata)
+	metadata, _ := o.Operation.Metadata().(*clickhouse.DeleteClusterExtensionMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -162,7 +164,8 @@ type ClusterExtensionUpdateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ClusterExtensionUpdateOperation) Metadata() *clickhouse.UpdateClusterExtensionMetadata {
-	return o.Operation.Metadata().(*clickhouse.UpdateClusterExtensionMetadata)
+	metadata, _ := o.Operation.Metadata().(*clickhouse.UpdateClusterExtensionMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -213,7 +216,8 @@ type ClusterExtensionSetExtensionsOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ClusterExtensionSetExtensionsOperation) Metadata() *clickhouse.SetClusterExtensionsMetadata {
-	return o.Operation.Metadata().(*clickhouse.SetClusterExtensionsMetadata)
+	metadata, _ := o.Operation.Metadata().(*clickhouse.SetClusterExtensionsMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

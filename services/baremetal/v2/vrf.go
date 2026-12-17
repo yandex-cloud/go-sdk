@@ -65,7 +65,8 @@ type VrfCreateVrfOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *VrfCreateVrfOperation) Metadata() *baremetal.CreateVrfMetadata {
-	return o.Operation.Metadata().(*baremetal.CreateVrfMetadata)
+	metadata, _ := o.Operation.Metadata().(*baremetal.CreateVrfMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -101,7 +102,8 @@ func (c vrfClient) CreateVrf(ctx context.Context, in *baremetal.CreateVrfRequest
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*baremetal.CreateVrfMetadata).GetVrfId()
+			typed, _ := metadata.(*baremetal.CreateVrfMetadata)
+			return typed.GetVrfId()
 		},
 		MetadataType: (*baremetal.CreateVrfMetadata)(nil),
 		ResponseType: (*baremetal.Vrf)(nil),
@@ -119,7 +121,8 @@ type VrfUpdateVrfOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *VrfUpdateVrfOperation) Metadata() *baremetal.UpdateVrfMetadata {
-	return o.Operation.Metadata().(*baremetal.UpdateVrfMetadata)
+	metadata, _ := o.Operation.Metadata().(*baremetal.UpdateVrfMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -155,7 +158,8 @@ func (c vrfClient) UpdateVrf(ctx context.Context, in *baremetal.UpdateVrfRequest
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*baremetal.UpdateVrfMetadata).GetVrfId()
+			typed, _ := metadata.(*baremetal.UpdateVrfMetadata)
+			return typed.GetVrfId()
 		},
 		MetadataType: (*baremetal.UpdateVrfMetadata)(nil),
 		ResponseType: (*baremetal.Vrf)(nil),
@@ -173,7 +177,8 @@ type VrfDeleteVrfOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *VrfDeleteVrfOperation) Metadata() *baremetal.DeleteVrfMetadata {
-	return o.Operation.Metadata().(*baremetal.DeleteVrfMetadata)
+	metadata, _ := o.Operation.Metadata().(*baremetal.DeleteVrfMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -209,7 +214,8 @@ func (c vrfClient) DeleteVrf(ctx context.Context, in *baremetal.DeleteVrfRequest
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*baremetal.DeleteVrfMetadata).GetVrfId()
+			typed, _ := metadata.(*baremetal.DeleteVrfMetadata)
+			return typed.GetVrfId()
 		},
 		MetadataType: (*baremetal.DeleteVrfMetadata)(nil),
 		ResponseType: (*emptypb.Empty)(nil),
@@ -245,7 +251,8 @@ type VrfSetAccessBindingsOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *VrfSetAccessBindingsOperation) Metadata() *access.SetAccessBindingsMetadata {
-	return o.Operation.Metadata().(*access.SetAccessBindingsMetadata)
+	metadata, _ := o.Operation.Metadata().(*access.SetAccessBindingsMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -279,7 +286,11 @@ func (c vrfClient) SetAccessBindings(ctx context.Context, in *access.SetAccessBi
 		return nil, err
 	}
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
-		Poll:         c.pollOperation,
+		Poll: c.pollOperation,
+		GetResourceID: func(metadata proto.Message) string {
+			typed, _ := metadata.(*access.SetAccessBindingsMetadata)
+			return typed.GetResourceId()
+		},
 		MetadataType: (*access.SetAccessBindingsMetadata)(nil),
 		ResponseType: (*access.AccessBindingsOperationResult)(nil),
 	})
@@ -296,7 +307,8 @@ type VrfUpdateAccessBindingsOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *VrfUpdateAccessBindingsOperation) Metadata() *access.UpdateAccessBindingsMetadata {
-	return o.Operation.Metadata().(*access.UpdateAccessBindingsMetadata)
+	metadata, _ := o.Operation.Metadata().(*access.UpdateAccessBindingsMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -330,7 +342,11 @@ func (c vrfClient) UpdateAccessBindings(ctx context.Context, in *access.UpdateAc
 		return nil, err
 	}
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
-		Poll:         c.pollOperation,
+		Poll: c.pollOperation,
+		GetResourceID: func(metadata proto.Message) string {
+			typed, _ := metadata.(*access.UpdateAccessBindingsMetadata)
+			return typed.GetResourceId()
+		},
 		MetadataType: (*access.UpdateAccessBindingsMetadata)(nil),
 		ResponseType: (*access.AccessBindingsOperationResult)(nil),
 	})

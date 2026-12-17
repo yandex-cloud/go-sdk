@@ -46,7 +46,8 @@ type AgentRegistrationExternalAgentRegisterOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *AgentRegistrationExternalAgentRegisterOperation) Metadata() *agent.ExternalAgentRegisterMetadata {
-	return o.Operation.Metadata().(*agent.ExternalAgentRegisterMetadata)
+	metadata, _ := o.Operation.Metadata().(*agent.ExternalAgentRegisterMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

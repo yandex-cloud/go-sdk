@@ -57,7 +57,8 @@ type MaintenanceRescheduleOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *MaintenanceRescheduleOperation) Metadata() *clickhouse.RescheduleMaintenanceV2Metadata {
-	return o.Operation.Metadata().(*clickhouse.RescheduleMaintenanceV2Metadata)
+	metadata, _ := o.Operation.Metadata().(*clickhouse.RescheduleMaintenanceV2Metadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

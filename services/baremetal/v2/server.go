@@ -72,7 +72,8 @@ type ServerCreateServerOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ServerCreateServerOperation) Metadata() *baremetal.CreateServerMetadata {
-	return o.Operation.Metadata().(*baremetal.CreateServerMetadata)
+	metadata, _ := o.Operation.Metadata().(*baremetal.CreateServerMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -108,7 +109,8 @@ func (c serverClient) CreateServer(ctx context.Context, in *baremetal.CreateServ
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*baremetal.CreateServerMetadata).GetServerId()
+			typed, _ := metadata.(*baremetal.CreateServerMetadata)
+			return typed.GetServerId()
 		},
 		MetadataType: (*baremetal.CreateServerMetadata)(nil),
 		ResponseType: (*baremetal.Server)(nil),
@@ -126,7 +128,8 @@ type ServerBatchCreateServersOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ServerBatchCreateServersOperation) Metadata() *baremetal.BatchCreateServersMetadata {
-	return o.Operation.Metadata().(*baremetal.BatchCreateServersMetadata)
+	metadata, _ := o.Operation.Metadata().(*baremetal.BatchCreateServersMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -177,7 +180,8 @@ type ServerUpdateServerOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ServerUpdateServerOperation) Metadata() *baremetal.UpdateServerMetadata {
-	return o.Operation.Metadata().(*baremetal.UpdateServerMetadata)
+	metadata, _ := o.Operation.Metadata().(*baremetal.UpdateServerMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -213,7 +217,8 @@ func (c serverClient) UpdateServer(ctx context.Context, in *baremetal.UpdateServ
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*baremetal.UpdateServerMetadata).GetServerId()
+			typed, _ := metadata.(*baremetal.UpdateServerMetadata)
+			return typed.GetServerId()
 		},
 		MetadataType: (*baremetal.UpdateServerMetadata)(nil),
 		ResponseType: (*baremetal.Server)(nil),
@@ -231,7 +236,8 @@ type ServerDeleteServerOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ServerDeleteServerOperation) Metadata() *baremetal.DeleteServerByUserMetadata {
-	return o.Operation.Metadata().(*baremetal.DeleteServerByUserMetadata)
+	metadata, _ := o.Operation.Metadata().(*baremetal.DeleteServerByUserMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -267,7 +273,8 @@ func (c serverClient) DeleteServer(ctx context.Context, in *baremetal.DeleteServ
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*baremetal.DeleteServerByUserMetadata).GetServerId()
+			typed, _ := metadata.(*baremetal.DeleteServerByUserMetadata)
+			return typed.GetServerId()
 		},
 		MetadataType: (*baremetal.DeleteServerByUserMetadata)(nil),
 		ResponseType: (*emptypb.Empty)(nil),
@@ -285,7 +292,8 @@ type ServerSkipQuarantineServerOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ServerSkipQuarantineServerOperation) Metadata() *baremetal.QuarantineServerMetadata {
-	return o.Operation.Metadata().(*baremetal.QuarantineServerMetadata)
+	metadata, _ := o.Operation.Metadata().(*baremetal.QuarantineServerMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -321,7 +329,8 @@ func (c serverClient) SkipQuarantineServer(ctx context.Context, in *baremetal.Sk
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*baremetal.QuarantineServerMetadata).GetServerId()
+			typed, _ := metadata.(*baremetal.QuarantineServerMetadata)
+			return typed.GetServerId()
 		},
 		MetadataType: (*baremetal.QuarantineServerMetadata)(nil),
 		ResponseType: (*emptypb.Empty)(nil),
@@ -339,7 +348,8 @@ type ServerPowerOffServerOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ServerPowerOffServerOperation) Metadata() *baremetal.PowerOffServerMetadata {
-	return o.Operation.Metadata().(*baremetal.PowerOffServerMetadata)
+	metadata, _ := o.Operation.Metadata().(*baremetal.PowerOffServerMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -375,7 +385,8 @@ func (c serverClient) PowerOffServer(ctx context.Context, in *baremetal.PowerOff
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*baremetal.PowerOffServerMetadata).GetServerId()
+			typed, _ := metadata.(*baremetal.PowerOffServerMetadata)
+			return typed.GetServerId()
 		},
 		MetadataType: (*baremetal.PowerOffServerMetadata)(nil),
 		ResponseType: (*emptypb.Empty)(nil),
@@ -393,7 +404,8 @@ type ServerPowerOnServerOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ServerPowerOnServerOperation) Metadata() *baremetal.PowerOnServerMetadata {
-	return o.Operation.Metadata().(*baremetal.PowerOnServerMetadata)
+	metadata, _ := o.Operation.Metadata().(*baremetal.PowerOnServerMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -429,7 +441,8 @@ func (c serverClient) PowerOnServer(ctx context.Context, in *baremetal.PowerOnSe
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*baremetal.PowerOnServerMetadata).GetServerId()
+			typed, _ := metadata.(*baremetal.PowerOnServerMetadata)
+			return typed.GetServerId()
 		},
 		MetadataType: (*baremetal.PowerOnServerMetadata)(nil),
 		ResponseType: (*emptypb.Empty)(nil),
@@ -447,7 +460,8 @@ type ServerRebootServerOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ServerRebootServerOperation) Metadata() *baremetal.RebootServerMetadata {
-	return o.Operation.Metadata().(*baremetal.RebootServerMetadata)
+	metadata, _ := o.Operation.Metadata().(*baremetal.RebootServerMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -483,7 +497,8 @@ func (c serverClient) RebootServer(ctx context.Context, in *baremetal.RebootServ
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*baremetal.RebootServerMetadata).GetServerId()
+			typed, _ := metadata.(*baremetal.RebootServerMetadata)
+			return typed.GetServerId()
 		},
 		MetadataType: (*baremetal.RebootServerMetadata)(nil),
 		ResponseType: (*emptypb.Empty)(nil),
@@ -501,7 +516,8 @@ type ServerReinstallServerOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ServerReinstallServerOperation) Metadata() *baremetal.ReinstallServerMetadata {
-	return o.Operation.Metadata().(*baremetal.ReinstallServerMetadata)
+	metadata, _ := o.Operation.Metadata().(*baremetal.ReinstallServerMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -537,7 +553,8 @@ func (c serverClient) ReinstallServer(ctx context.Context, in *baremetal.Reinsta
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*baremetal.ReinstallServerMetadata).GetServerId()
+			typed, _ := metadata.(*baremetal.ReinstallServerMetadata)
+			return typed.GetServerId()
 		},
 		MetadataType: (*baremetal.ReinstallServerMetadata)(nil),
 		ResponseType: (*emptypb.Empty)(nil),
@@ -555,7 +572,8 @@ type ServerRenewServerRentalOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ServerRenewServerRentalOperation) Metadata() *baremetal.RenewServerRentalMetadata {
-	return o.Operation.Metadata().(*baremetal.RenewServerRentalMetadata)
+	metadata, _ := o.Operation.Metadata().(*baremetal.RenewServerRentalMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -591,7 +609,8 @@ func (c serverClient) RenewServerRental(ctx context.Context, in *baremetal.Renew
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*baremetal.RenewServerRentalMetadata).GetServerId()
+			typed, _ := metadata.(*baremetal.RenewServerRentalMetadata)
+			return typed.GetServerId()
 		},
 		MetadataType: (*baremetal.RenewServerRentalMetadata)(nil),
 		ResponseType: (*baremetal.Server)(nil),
@@ -627,7 +646,8 @@ type ServerSetAccessBindingsOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ServerSetAccessBindingsOperation) Metadata() *access.SetAccessBindingsMetadata {
-	return o.Operation.Metadata().(*access.SetAccessBindingsMetadata)
+	metadata, _ := o.Operation.Metadata().(*access.SetAccessBindingsMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -661,7 +681,11 @@ func (c serverClient) SetAccessBindings(ctx context.Context, in *access.SetAcces
 		return nil, err
 	}
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
-		Poll:         c.pollOperation,
+		Poll: c.pollOperation,
+		GetResourceID: func(metadata proto.Message) string {
+			typed, _ := metadata.(*access.SetAccessBindingsMetadata)
+			return typed.GetResourceId()
+		},
 		MetadataType: (*access.SetAccessBindingsMetadata)(nil),
 		ResponseType: (*access.AccessBindingsOperationResult)(nil),
 	})
@@ -678,7 +702,8 @@ type ServerUpdateAccessBindingsOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ServerUpdateAccessBindingsOperation) Metadata() *access.UpdateAccessBindingsMetadata {
-	return o.Operation.Metadata().(*access.UpdateAccessBindingsMetadata)
+	metadata, _ := o.Operation.Metadata().(*access.UpdateAccessBindingsMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -712,7 +737,11 @@ func (c serverClient) UpdateAccessBindings(ctx context.Context, in *access.Updat
 		return nil, err
 	}
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
-		Poll:         c.pollOperation,
+		Poll: c.pollOperation,
+		GetResourceID: func(metadata proto.Message) string {
+			typed, _ := metadata.(*access.UpdateAccessBindingsMetadata)
+			return typed.GetResourceId()
+		},
 		MetadataType: (*access.UpdateAccessBindingsMetadata)(nil),
 		ResponseType: (*access.AccessBindingsOperationResult)(nil),
 	})

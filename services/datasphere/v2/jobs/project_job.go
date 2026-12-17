@@ -49,7 +49,8 @@ type ProjectJobCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ProjectJobCreateOperation) Metadata() *jobs.CreateProjectJobMetadata {
-	return o.Operation.Metadata().(*jobs.CreateProjectJobMetadata)
+	metadata, _ := o.Operation.Metadata().(*jobs.CreateProjectJobMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -100,7 +101,8 @@ type ProjectJobCloneOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ProjectJobCloneOperation) Metadata() *jobs.CloneProjectJobMetadata {
-	return o.Operation.Metadata().(*jobs.CloneProjectJobMetadata)
+	metadata, _ := o.Operation.Metadata().(*jobs.CloneProjectJobMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -151,7 +153,8 @@ type ProjectJobExecuteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ProjectJobExecuteOperation) Metadata() *jobs.ExecuteProjectJobMetadata {
-	return o.Operation.Metadata().(*jobs.ExecuteProjectJobMetadata)
+	metadata, _ := o.Operation.Metadata().(*jobs.ExecuteProjectJobMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -256,7 +259,8 @@ type ProjectJobDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ProjectJobDeleteOperation) Metadata() *jobs.DeleteProjectJobMetadata {
-	return o.Operation.Metadata().(*jobs.DeleteProjectJobMetadata)
+	metadata, _ := o.Operation.Metadata().(*jobs.DeleteProjectJobMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -307,7 +311,8 @@ type ProjectJobDeleteDataOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ProjectJobDeleteDataOperation) Metadata() *jobs.DeleteProjectJobDataMetadata {
-	return o.Operation.Metadata().(*jobs.DeleteProjectJobDataMetadata)
+	metadata, _ := o.Operation.Metadata().(*jobs.DeleteProjectJobDataMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -358,7 +363,8 @@ type ProjectJobDeleteAllDataOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *ProjectJobDeleteAllDataOperation) Metadata() *jobs.DeleteAllProjectJobDataMetadata {
-	return o.Operation.Metadata().(*jobs.DeleteAllProjectJobDataMetadata)
+	metadata, _ := o.Operation.Metadata().(*jobs.DeleteAllProjectJobDataMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.

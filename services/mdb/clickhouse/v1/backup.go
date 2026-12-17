@@ -58,7 +58,8 @@ type BackupDeleteOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *BackupDeleteOperation) Metadata() *clickhouse.DeleteBackupMetadata {
-	return o.Operation.Metadata().(*clickhouse.DeleteBackupMetadata)
+	metadata, _ := o.Operation.Metadata().(*clickhouse.DeleteBackupMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -94,7 +95,8 @@ func (c backupClient) Delete(ctx context.Context, in *clickhouse.DeleteBackupReq
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*clickhouse.DeleteBackupMetadata).GetBackupId()
+			typed, _ := metadata.(*clickhouse.DeleteBackupMetadata)
+			return typed.GetBackupId()
 		},
 		MetadataType: (*clickhouse.DeleteBackupMetadata)(nil),
 		ResponseType: (*emptypb.Empty)(nil),

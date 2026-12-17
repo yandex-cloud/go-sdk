@@ -59,7 +59,8 @@ type QuotaRequestCreateOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *QuotaRequestCreateOperation) Metadata() *quotamanager.CreateQuotaRequestMetadata {
-	return o.Operation.Metadata().(*quotamanager.CreateQuotaRequestMetadata)
+	metadata, _ := o.Operation.Metadata().(*quotamanager.CreateQuotaRequestMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -95,7 +96,8 @@ func (c quotaRequestClient) Create(ctx context.Context, in *quotamanager.CreateQ
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*quotamanager.CreateQuotaRequestMetadata).GetQuotaRequestId()
+			typed, _ := metadata.(*quotamanager.CreateQuotaRequestMetadata)
+			return typed.GetQuotaRequestId()
 		},
 		MetadataType: (*quotamanager.CreateQuotaRequestMetadata)(nil),
 		ResponseType: (*quotamanager.QuotaRequest)(nil),
@@ -113,7 +115,8 @@ type QuotaRequestCancelOperation struct {
 
 // Metadata retrieves the operation metadata.
 func (o *QuotaRequestCancelOperation) Metadata() *quotamanager.CancelQuotaRequestMetadata {
-	return o.Operation.Metadata().(*quotamanager.CancelQuotaRequestMetadata)
+	metadata, _ := o.Operation.Metadata().(*quotamanager.CancelQuotaRequestMetadata)
+	return metadata
 }
 
 // Response retrieves the operation response.
@@ -149,7 +152,8 @@ func (c quotaRequestClient) Cancel(ctx context.Context, in *quotamanager.CancelQ
 	op, err := sdkop.NewOperation(pb, &sdkop.Concretization{
 		Poll: c.pollOperation,
 		GetResourceID: func(metadata proto.Message) string {
-			return metadata.(*quotamanager.CancelQuotaRequestMetadata).GetQuotaRequestId()
+			typed, _ := metadata.(*quotamanager.CancelQuotaRequestMetadata)
+			return typed.GetQuotaRequestId()
 		},
 		MetadataType: (*quotamanager.CancelQuotaRequestMetadata)(nil),
 		ResponseType: (*quotamanager.QuotaRequest)(nil),
