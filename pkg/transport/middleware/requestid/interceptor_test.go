@@ -6,8 +6,10 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
@@ -59,12 +61,12 @@ func TestWrappedRequestIDs(t *testing.T) {
 		assert.Nil(t, errorInfo)
 	})
 	t.Run("wrap nil error", func(t *testing.T) {
-		actual := wrapError(nil, clientTraceID, requestID, nil, nil)
+		actual := wrapError(nil, RequestIDs{ClientTraceID: clientTraceID, RequestID: requestID}, nil, nil)
 		assert.Nil(t, actual)
 	})
 	t.Run("wrap err with client request id and nil header", func(t *testing.T) {
 		err := fmt.Errorf("some error")
-		actual := wrapError(err, clientTraceID, requestID, nil, nil)
+		actual := wrapError(err, RequestIDs{ClientTraceID: clientTraceID, RequestID: requestID}, nil, nil)
 		assert.Equal(t, &ErrorWithRequestIDs{err, RequestIDs{ClientTraceID: clientTraceID, RequestID: requestID, ServerTraceID: ""}}, actual)
 
 		errorInfo, ok := RequestIDsFromError(actual)
@@ -76,7 +78,7 @@ func TestWrappedRequestIDs(t *testing.T) {
 	})
 	t.Run("wrap err with client and server request id", func(t *testing.T) {
 		err := fmt.Errorf("some error")
-		actual := wrapError(err, clientTraceID, requestID, responseHeader(requestID, traceID), nil)
+		actual := wrapError(err, RequestIDs{ClientTraceID: clientTraceID, RequestID: requestID}, responseHeader(requestID, traceID), nil)
 		assert.Equal(t, &ErrorWithRequestIDs{err, RequestIDs{ClientTraceID: clientTraceID, RequestID: requestID, ServerTraceID: traceID}}, actual)
 
 		errorInfo, ok := RequestIDsFromError(actual)
@@ -87,7 +89,7 @@ func TestWrappedRequestIDs(t *testing.T) {
 	})
 	t.Run("wrap err with empty header", func(t *testing.T) {
 		err := fmt.Errorf("some error")
-		actual := wrapError(err, clientTraceID, requestID, metadata.New(map[string]string{}), nil)
+		actual := wrapError(err, RequestIDs{ClientTraceID: clientTraceID, RequestID: requestID}, metadata.New(map[string]string{}), nil)
 		assert.Equal(t, &ErrorWithRequestIDs{err, RequestIDs{ClientTraceID: clientTraceID, RequestID: requestID, ServerTraceID: ""}}, actual)
 
 		errorInfo, ok := RequestIDsFromError(actual)
@@ -98,8 +100,8 @@ func TestWrappedRequestIDs(t *testing.T) {
 	})
 	t.Run("wrap wrapped", func(t *testing.T) {
 		err := fmt.Errorf("some error")
-		wrap1 := wrapError(err, "trace1", "id1", nil, nil)
-		wrap2 := wrapError(wrap1, "trace1", "id2", nil, nil)
+		wrap1 := wrapError(err, RequestIDs{ClientTraceID: "trace1", RequestID: "id1"}, nil, nil)
+		wrap2 := wrapError(wrap1, RequestIDs{ClientTraceID: "trace1", RequestID: "id2"}, nil, nil)
 		// Should keep first requestID set
 		assert.Equal(t, "id1", requestIDFromError(wrap1))
 		assert.Equal(t, "trace1", clientTraceIDFromError(wrap1))
@@ -109,7 +111,7 @@ func TestWrappedRequestIDs(t *testing.T) {
 	t.Run("server request id takes precedence over client", func(t *testing.T) {
 		err := fmt.Errorf("some error")
 		serverReqID := "server-generated-id"
-		actual := wrapError(err, clientTraceID, requestID, responseHeader(serverReqID, traceID), nil)
+		actual := wrapError(err, RequestIDs{ClientTraceID: clientTraceID, RequestID: requestID}, responseHeader(serverReqID, traceID), nil)
 		errorInfo, ok := RequestIDsFromError(actual)
 		assert.True(t, ok)
 		assert.Equal(t, serverReqID, errorInfo.RequestID)
@@ -117,7 +119,7 @@ func TestWrappedRequestIDs(t *testing.T) {
 	})
 	t.Run("RequestIDsFromError returns copy", func(t *testing.T) {
 		err := fmt.Errorf("some error")
-		actual := wrapError(err, clientTraceID, requestID, nil, nil)
+		actual := wrapError(err, RequestIDs{ClientTraceID: clientTraceID, RequestID: requestID}, nil, nil)
 		errorInfo, ok := RequestIDsFromError(actual)
 		require.True(t, ok)
 		errorInfo.RequestID = "mutated"
@@ -131,14 +133,14 @@ func TestWrappedRequestIDs(t *testing.T) {
 func TestErrorUnwrap(t *testing.T) {
 	t.Run("errors.Unwrap returns original error", func(t *testing.T) {
 		origErr := fmt.Errorf("original error")
-		wrapped := wrapError(origErr, clientTraceID, requestID, nil, nil)
+		wrapped := wrapError(origErr, RequestIDs{ClientTraceID: clientTraceID, RequestID: requestID}, nil, nil)
 		assert.True(t, errors.Is(wrapped, origErr))
 		unwrapped := errors.Unwrap(wrapped)
 		assert.Equal(t, origErr, unwrapped)
 	})
 	t.Run("errors.As extracts ErrorWithRequestIDs", func(t *testing.T) {
 		origErr := fmt.Errorf("original")
-		wrapped := wrapError(origErr, clientTraceID, requestID, nil, nil)
+		wrapped := wrapError(origErr, RequestIDs{ClientTraceID: clientTraceID, RequestID: requestID}, nil, nil)
 		var withIDs *ErrorWithRequestIDs
 		assert.True(t, errors.As(wrapped, &withIDs))
 		assert.Equal(t, requestID, withIDs.IDs.RequestID)
@@ -224,23 +226,81 @@ func TestAddRequestID(t *testing.T) {
 func TestWrappedErrorImplGRPCStatus(t *testing.T) {
 	t.Run("wrapped error impl StatusError interface", func(t *testing.T) {
 		err := fmt.Errorf("some error")
-		actual := wrapError(err, clientTraceID, requestID, nil, nil)
+		actual := wrapError(err, RequestIDs{ClientTraceID: clientTraceID, RequestID: requestID}, nil, nil)
 		assert.Equal(t, &ErrorWithRequestIDs{err, RequestIDs{ClientTraceID: clientTraceID, RequestID: requestID, ServerTraceID: ""}}, actual)
 		assert.Implements(t, (*StatusError)(nil), actual)
 	})
 	t.Run("get status by status.FromError method", func(t *testing.T) {
 		err := fmt.Errorf("some error")
-		actual := wrapError(err, clientTraceID, requestID, nil, nil)
+		actual := wrapError(err, RequestIDs{ClientTraceID: clientTraceID, RequestID: requestID}, nil, nil)
 		st, ok := status.FromError(actual)
 		assert.True(t, ok)
 		assert.Equal(t, codes.Unknown, st.Code())
 	})
 	t.Run("wrap status error", func(t *testing.T) {
 		sErr := status.Error(codes.Aborted, "request aborted")
-		actual := wrapError(sErr, clientTraceID, requestID, nil, nil)
+		actual := wrapError(sErr, RequestIDs{ClientTraceID: clientTraceID, RequestID: requestID}, nil, nil)
 		st, ok := status.FromError(actual)
 		assert.True(t, ok)
 		assert.Equal(t, "request aborted", st.Message())
 		assert.Equal(t, codes.Aborted, st.Code())
 	})
+}
+
+func TestClientRequestIDInterceptor(t *testing.T) {
+	ctx := metadata.NewOutgoingContext(t.Context(), metadata.Pairs(
+		clientTraceIDHeader, "trace", clientRequestIDHeader, "previous", "extra", "value",
+	))
+	intercept := ClientRequestIDInterceptor()
+	original := status.Error(codes.Unavailable, "unavailable")
+	var previous string
+	for _, serverID := range []string{"from-server", ""} {
+		var clientID string
+		invoke := func(ctx context.Context, _ string, _, _ any, _ *grpc.ClientConn, opts ...grpc.CallOption) error {
+			md, ok := metadata.FromOutgoingContext(ctx)
+			require.True(t, ok)
+			require.Equal(t, []string{"value"}, md.Get("extra"))
+			require.Equal(t, []string{"trace"}, md.Get(clientTraceIDHeader))
+			require.Empty(t, md.Get(requestIDHeader))
+			require.Len(t, md.Get(clientRequestIDHeader), 1)
+			clientID = md.Get(clientRequestIDHeader)[0]
+			_, err := uuid.Parse(clientID)
+			require.NoError(t, err)
+			for _, opt := range opts {
+				if trailer, ok := opt.(grpc.TrailerCallOption); ok && serverID != "" {
+					*trailer.TrailerAddr = metadata.Pairs(requestIDHeader, serverID)
+				}
+			}
+			return original
+		}
+		err := intercept(ctx, "/service/Call", nil, nil, nil, invoke)
+		require.ErrorIs(t, err, original)
+		require.Equal(t, codes.Unavailable, status.Code(err))
+		ids, ok := RequestIDsFromError(err)
+		require.True(t, ok)
+		require.Equal(t, clientID, ids.ClientRequestID)
+		require.NotEqual(t, previous, clientID)
+		require.Equal(t, serverID, ids.RequestID)
+		require.Equal(t, "trace", ids.ClientTraceID)
+		require.ErrorContains(t, err, clientID)
+		previous = clientID
+	}
+	md, _ := metadata.FromOutgoingContext(ctx)
+	require.Equal(t, []string{"previous"}, md.Get(clientRequestIDHeader))
+}
+
+func TestInterceptorPreservesRequestID(t *testing.T) {
+	ctx := metadata.NewOutgoingContext(t.Context(), metadata.Pairs(requestIDHeader, "existing"))
+	invoke := func(ctx context.Context, _ string, _, _ any, _ *grpc.ClientConn, _ ...grpc.CallOption) error {
+		md, _ := metadata.FromOutgoingContext(ctx)
+		require.Equal(t, []string{"existing"}, md.Get(requestIDHeader))
+		require.Empty(t, md.Get(clientRequestIDHeader))
+		require.NotEmpty(t, md.Get(clientTraceIDHeader))
+		return status.Error(codes.PermissionDenied, "denied")
+	}
+	err := Interceptor()(ctx, "/service/Call", nil, nil, nil, invoke)
+	ids, ok := RequestIDsFromError(err)
+	require.True(t, ok)
+	require.Equal(t, "existing", ids.RequestID)
+	require.Empty(t, ids.ClientRequestID)
 }
