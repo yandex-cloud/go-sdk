@@ -71,7 +71,7 @@ func TestWaitReturnsPollError(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 100*time.Millisecond)
 	defer cancel()
 
-	_, err := (&Operation{&operation.Operation{}, &Concretization{poll, nil, nil, nil}, nil, nil, nil}).Wait(ctx)
+	_, err := (&Operation{proto: &operation.Operation{}, concretization: &Concretization{Poll: poll}}).Wait(ctx)
 	assert.NotNil(t, err)
 	assert.Contains(t, err.Error(), pollErr.Error())
 }
@@ -84,7 +84,7 @@ func TestWaitReturnsNotFound(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 100*time.Millisecond)
 	defer cancel()
 
-	_, err := (&Operation{&operation.Operation{}, &Concretization{poll, nil, nil, nil}, nil, nil, nil}).Wait(ctx)
+	_, err := (&Operation{proto: &operation.Operation{}, concretization: &Concretization{Poll: poll}}).Wait(ctx)
 	assert.NotNil(t, err)
 	assert.Contains(t, err.Error(), context.DeadlineExceeded.Error())
 }
@@ -97,7 +97,7 @@ func TestWaitReturnsPollTimeout(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 100*time.Millisecond)
 	defer cancel()
 
-	_, err := (&Operation{&operation.Operation{}, &Concretization{poll, nil, nil, nil}, nil, nil, nil}).Wait(ctx)
+	_, err := (&Operation{proto: &operation.Operation{}, concretization: &Concretization{Poll: poll}}).Wait(ctx)
 	assert.NotNil(t, err)
 	assert.Contains(t, err.Error(), context.DeadlineExceeded.Error())
 }
@@ -119,7 +119,7 @@ func TestReturnsOperationError(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 100*time.Millisecond)
 	defer cancel()
 
-	_, err := (&Operation{&operation.Operation{}, &Concretization{poll, nil, nil, nil}, nil, nil, nil}).Wait(ctx)
+	_, err := (&Operation{proto: &operation.Operation{}, concretization: &Concretization{Poll: poll}}).Wait(ctx)
 	assert.NotNil(t, err)
 	assert.Contains(t, err.Error(), errors.New(errorDesc).Error())
 }
@@ -137,7 +137,7 @@ func TestWaitReturnsErrorOnIncorrectResult(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 100*time.Millisecond)
 	defer cancel()
 
-	_, err := (&Operation{&operation.Operation{}, &Concretization{poll, nil, nil, nil}, nil, nil, nil}).Wait(ctx)
+	_, err := (&Operation{proto: &operation.Operation{}, concretization: &Concretization{Poll: poll}}).Wait(ctx)
 	assert.NotNil(t, err)
 }
 

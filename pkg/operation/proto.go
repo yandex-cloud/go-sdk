@@ -44,27 +44,6 @@ func Response(op YCOperation) (proto.Message, error) {
 // PollFunc defines a function type used to poll the status of an operation using its ID and return a YCOperation or an error.
 type PollFunc func(ctx context.Context, operationId string, opts ...grpc.CallOption) (YCOperation, error)
 
-// waitInterval polls the operation until its completion or context timeout, using a custom polling interval strategy.
-func waitInterval(
-	ctx context.Context,
-	operationId string,
-	poll PollFunc,
-	pollInterval PollIntervalFunc,
-	opts ...grpc.CallOption,
-) (YCOperation, error) {
-	op, err := PollUntilDone(ctx, operationId, poll, pollInterval, opts...)
-	if err != nil {
-		return nil, err
-	}
-
-	err = Error(op)
-	if err != nil {
-		return nil, fmt.Errorf("operation (id=%s) failed: %w", op.GetId(), err)
-	}
-
-	return op, nil
-}
-
 // PollUntilDone repeatedly polls the status of a long-running operation until it is marked as done or the context is canceled.
 // ctx is the context for managing the polling lifecycle and cancellation.
 // operationId identifies the specific operation to be polled.
@@ -90,6 +69,9 @@ func PollUntilDone(
 	attempt := 0
 
 	for {
+		if err := ctx.Err(); err != nil {
+			return nil, fmt.Errorf("operation (id=%s) wait context done: %w", operationId, err)
+		}
 		headers = metadata.MD{}
 
 		polledOperation, err := poll(ctx, operationId, opts...)

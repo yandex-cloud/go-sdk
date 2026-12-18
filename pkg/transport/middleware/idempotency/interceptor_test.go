@@ -13,7 +13,7 @@ const idempotencyKey = "idempotency-key"
 func TestAddIdempotencyKey(t *testing.T) {
 	t.Run("have no idempotency key before", func(t *testing.T) {
 		ctx := context.Background()
-		actualContext := addIdempotencyToken(ctx)
+		actualContext := EnsureToken(ctx)
 		actualMetadata, ok := metadata.FromOutgoingContext(actualContext)
 		require.True(t, ok)
 		require.NotNil(t, actualMetadata.Get(idempotencyKey))
@@ -25,7 +25,7 @@ func TestAddIdempotencyKey(t *testing.T) {
 	t.Run("have idempotency key before", func(t *testing.T) {
 		expectedCtx := context.Background()
 		expectedCtx = metadata.AppendToOutgoingContext(expectedCtx, idempotencyKey, "somevalue")
-		actualContext := addIdempotencyToken(expectedCtx)
+		actualContext := EnsureToken(expectedCtx)
 
 		expectedMetadata, ok := metadata.FromOutgoingContext(expectedCtx)
 		require.True(t, ok)
